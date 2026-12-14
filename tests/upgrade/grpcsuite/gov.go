@@ -121,7 +121,10 @@ func (s *Suite) eachProposal(ctx context.Context, gq govv1.QueryClient, visit fu
 	var next []byte
 	for {
 		resp, err := gq.Proposals(ctx, &govv1.QueryProposalsRequest{
-			Pagination: &sdkquery.PageRequest{Key: next, Limit: 100},
+			Pagination: &sdkquery.PageRequest{
+				Key:   next,
+				Limit: 100,
+			},
 		})
 		if err != nil {
 			return err

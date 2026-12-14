@@ -28,14 +28,26 @@ func (cosmosBankPack) Run(s *Suite) {
 	require.Equal(s.T, sendAmt[0].Amount.String(), after.Amount.Sub(before.Amount).String(), "MsgSend receiver delta")
 
 	s.BroadcastOK("cosmos-bank-sender", banktypes.NewMsgMultiSend(
-		banktypes.Input{Address: sender.String(), Coins: cosmosCoins(s.Env.BondDenom, 2_000_000)},
+		banktypes.Input{
+			Address: sender.String(),
+			Coins:   cosmosCoins(s.Env.BondDenom, 2_000_000),
+		},
 		[]banktypes.Output{
-			{Address: recvA.String(), Coins: cosmosCoins(s.Env.BondDenom, 1_000_000)},
-			{Address: recvB.String(), Coins: cosmosCoins(s.Env.BondDenom, 1_000_000)},
+			{
+				Address: recvA.String(),
+				Coins:   cosmosCoins(s.Env.BondDenom, 1_000_000),
+			},
+			{
+				Address: recvB.String(),
+				Coins:   cosmosCoins(s.Env.BondDenom, 1_000_000),
+			},
 		},
 	))
 
-	bal, err := q.Balance(s.Ctx, &banktypes.QueryBalanceRequest{Address: recvA.String(), Denom: s.Env.BondDenom})
+	bal, err := q.Balance(s.Ctx, &banktypes.QueryBalanceRequest{
+		Address: recvA.String(),
+		Denom:   s.Env.BondDenom,
+	})
 	require.NoError(s.T, err, "bank Balance")
 	require.True(s.T, bal.Balance.Amount.IsPositive(), "receiver balance should be positive")
 	all, err := q.AllBalances(s.Ctx, &banktypes.QueryAllBalancesRequest{
@@ -53,7 +65,9 @@ func (cosmosBankPack) Run(s *Suite) {
 	})
 	require.NoError(s.T, err, "bank SpendableBalanceByDenom")
 	require.True(s.T, spendableDenom.Balance.Amount.IsPositive(), "receiver should have spendable denom balance")
-	supply, err := q.TotalSupply(s.Ctx, &banktypes.QueryTotalSupplyRequest{Pagination: &sdkquery.PageRequest{Limit: 10}})
+	supply, err := q.TotalSupply(s.Ctx, &banktypes.QueryTotalSupplyRequest{
+		Pagination: &sdkquery.PageRequest{Limit: 10},
+	})
 	require.NoError(s.T, err, "bank TotalSupply")
 	require.NotEmpty(s.T, supply.Supply, "total supply should not be empty")
 	supplyOf, err := q.SupplyOf(s.Ctx, &banktypes.QuerySupplyOfRequest{Denom: s.Env.BondDenom})
@@ -61,7 +75,9 @@ func (cosmosBankPack) Run(s *Suite) {
 	require.Equal(s.T, s.Env.BondDenom, supplyOf.Amount.Denom)
 	_, err = q.Params(s.Ctx, &banktypes.QueryParamsRequest{})
 	require.NoError(s.T, err, "bank Params")
-	_, err = q.DenomsMetadata(s.Ctx, &banktypes.QueryDenomsMetadataRequest{Pagination: &sdkquery.PageRequest{Limit: 10}})
+	_, err = q.DenomsMetadata(s.Ctx, &banktypes.QueryDenomsMetadataRequest{
+		Pagination: &sdkquery.PageRequest{Limit: 10},
+	})
 	require.NoError(s.T, err, "bank DenomsMetadata")
 	metadata, err := q.DenomMetadata(s.Ctx, &banktypes.QueryDenomMetadataRequest{Denom: s.Env.BondDenom})
 	requireBankMetadataResult(s, "bank DenomMetadata", err)
@@ -84,15 +100,23 @@ func (cosmosBankPack) Run(s *Suite) {
 		Pagination: &sdkquery.PageRequest{Limit: 10},
 	})
 	require.NoError(s.T, err, "bank DenomOwnersByQuery")
-	_, err = q.SendEnabled(s.Ctx, &banktypes.QuerySendEnabledRequest{Denoms: []string{s.Env.BondDenom}})
+	_, err = q.SendEnabled(s.Ctx, &banktypes.QuerySendEnabledRequest{
+		Denoms: []string{s.Env.BondDenom},
+	})
 	require.NoError(s.T, err, "bank SendEnabled")
 
 	poor := s.FundAccount("cosmos-bank-poor", cosmosCoins(s.Env.BondDenom, 2_000_000))
 	s.BroadcastExpectErr("cosmos-bank-poor", banktypes.NewMsgSend(poor, recvB, cosmosCoins(s.Env.BondDenom, 1_000_000_000_000)))
 	s.BroadcastExpectErr("cosmos-bank-sender", banktypes.NewMsgSend(sender, recvA, cosmosCoins(s.Env.BondDenom, 0)))
 	s.BroadcastExpectErr("cosmos-bank-sender", banktypes.NewMsgMultiSend(
-		banktypes.Input{Address: sender.String(), Coins: cosmosCoins(s.Env.BondDenom, 1_000_000)},
-		[]banktypes.Output{{Address: recvB.String(), Coins: cosmosCoins(s.Env.BondDenom, 2_000_001)}},
+		banktypes.Input{
+			Address: sender.String(),
+			Coins:   cosmosCoins(s.Env.BondDenom, 1_000_000),
+		},
+		[]banktypes.Output{{
+			Address: recvB.String(),
+			Coins:   cosmosCoins(s.Env.BondDenom, 2_000_001),
+		}},
 	))
 
 	s.logf("cosmos bank complete (send, multisend, typed queries, negative sends)")

@@ -95,7 +95,10 @@ type World struct {
 }
 
 func newWorld() *World {
-	return &World{Accounts: map[string]sdk.AccAddress{}, Handles: map[string]interface{}{}}
+	return &World{
+		Accounts: map[string]sdk.AccAddress{},
+		Handles:  map[string]interface{}{},
+	}
 }
 
 // Set stores a cross-pack handle.

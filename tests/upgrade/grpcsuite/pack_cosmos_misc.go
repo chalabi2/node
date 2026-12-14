@@ -45,7 +45,10 @@ func (cosmosMiscPack) Run(s *Suite) {
 		q := paramproposal.NewQueryClient(s.Conn)
 		_, err := q.Subspaces(s.Ctx, &paramproposal.QuerySubspacesRequest{})
 		require.NoError(s.T, err, "params Subspaces")
-		_, _ = q.Params(s.Ctx, &paramproposal.QueryParamsRequest{Subspace: "staking", Key: "BondDenom"})
+		_, _ = q.Params(s.Ctx, &paramproposal.QueryParamsRequest{
+			Subspace: "staking",
+			Key:      "BondDenom",
+		})
 	}
 
 	if s.Disc.HasModule("cosmos.slashing.v1beta1") {
@@ -53,7 +56,9 @@ func (cosmosMiscPack) Run(s *Suite) {
 		val := s.primaryValidator()
 		_, err := q.Params(s.Ctx, &slashingtypes.QueryParamsRequest{})
 		require.NoError(s.T, err, "slashing Params")
-		infos, err := q.SigningInfos(s.Ctx, &slashingtypes.QuerySigningInfosRequest{Pagination: &sdkquery.PageRequest{Limit: 10}})
+		infos, err := q.SigningInfos(s.Ctx, &slashingtypes.QuerySigningInfosRequest{
+			Pagination: &sdkquery.PageRequest{Limit: 10},
+		})
 		require.NoError(s.T, err, "slashing SigningInfos")
 		if len(infos.Info) > 0 {
 			_, err = q.SigningInfo(s.Ctx, &slashingtypes.QuerySigningInfoRequest{ConsAddress: infos.Info[0].Address})
@@ -68,7 +73,9 @@ func (cosmosMiscPack) Run(s *Suite) {
 
 	if s.Disc.HasModule("cosmos.evidence.v1beta1") {
 		q := evidencetypes.NewQueryClient(s.Conn)
-		_, err := q.AllEvidence(s.Ctx, &evidencetypes.QueryAllEvidenceRequest{Pagination: &sdkquery.PageRequest{Limit: 10}})
+		_, err := q.AllEvidence(s.Ctx, &evidencetypes.QueryAllEvidenceRequest{
+			Pagination: &sdkquery.PageRequest{Limit: 10},
+		})
 		require.NoError(s.T, err, "evidence AllEvidence")
 		_, err = q.Evidence(s.Ctx, &evidencetypes.QueryEvidenceRequest{Hash: "00"})
 		require.Error(s.T, err, "unknown evidence hash should be rejected")

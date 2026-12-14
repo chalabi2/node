@@ -78,7 +78,10 @@ func (s *Suite) authorizeFunderOracleAndFundBMEVault() {
 	params := pr.Params
 	if !stringInSlice(params.Sources, s.Env.FunderAddr.String()) {
 		params.Sources = append(params.Sources, s.Env.FunderAddr.String())
-		msgs = append(msgs, &oraclev2.MsgUpdateParams{Authority: authority, Params: params})
+		msgs = append(msgs, &oraclev2.MsgUpdateParams{
+			Authority: authority,
+			Params:    params,
+		})
 	}
 
 	msgs = append(msgs, &bmev1.MsgFundVault{

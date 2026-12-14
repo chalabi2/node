@@ -44,12 +44,18 @@ func (dp deploymentPack) Run(s *Suite) {
 
 	// MsgCreateDeployment from the repo's deployment SDL testdata.
 	groups, version := readSDLGroups(s, deploymentSDLPath(s))
-	depID := dv1.DeploymentID{Owner: tenant.String(), DSeq: s.NextDSeq()}
+	depID := dv1.DeploymentID{
+		Owner: tenant.String(),
+		DSeq:  s.NextDSeq(),
+	}
 	create := &dvbeta.MsgCreateDeployment{
-		ID:      depID,
-		Groups:  groups,
-		Hash:    version,
-		Deposit: depositv1.Deposit{Amount: deposit, Sources: depositv1.Sources{depositv1.SourceBalance}},
+		ID:     depID,
+		Groups: groups,
+		Hash:   version,
+		Deposit: depositv1.Deposit{
+			Amount:  deposit,
+			Sources: depositv1.Sources{depositv1.SourceBalance},
+		},
 	}
 	s.BroadcastOK(s.TenantSigner(), create)
 	s.logf("created deployment %s/%d (%d group(s))", depID.Owner, depID.DSeq, len(groups))
@@ -65,7 +71,11 @@ func (dp deploymentPack) Run(s *Suite) {
 	gseq := depResp.Groups[0].ID.GSeq
 
 	// Query Group by ID — assert the returned group id matches.
-	gid := dv1.GroupID{Owner: depID.Owner, DSeq: depID.DSeq, GSeq: gseq}
+	gid := dv1.GroupID{
+		Owner: depID.Owner,
+		DSeq:  depID.DSeq,
+		GSeq:  gseq,
+	}
 	gResp, err := q.Group(s.Ctx, &dvbeta.QueryGroupRequest{ID: gid})
 	require.NoError(s.T, err, "Group by id")
 	require.Equal(s.T, gid, gResp.Group.ID, "queried group id should match")
@@ -84,7 +94,10 @@ func (dp deploymentPack) Run(s *Suite) {
 
 	// Query Deployments with the active-state filter and with a pagination limit.
 	active, err := q.Deployments(s.Ctx, &dvbeta.QueryDeploymentsRequest{
-		Filters:    dvbeta.DeploymentFilters{Owner: depID.Owner, State: dv1.DeploymentActive.String()},
+		Filters: dvbeta.DeploymentFilters{
+			Owner: depID.Owner,
+			State: dv1.DeploymentActive.String(),
+		},
 		Pagination: &sdkquery.PageRequest{Limit: 100},
 	})
 	require.NoError(s.T, err, "Deployments (active filter)")
@@ -114,19 +127,40 @@ func (dp deploymentPack) Run(s *Suite) {
 // against throwaway / non-existent ids so the primary open deployment is untouched.
 func (dp deploymentPack) deploymentNegatives(s *Suite, groups dvbeta.GroupSpecs, version []byte, deposit sdk.Coin) {
 	owner := s.TenantAddr()
-	mkDeposit := depositv1.Deposit{Amount: deposit, Sources: depositv1.Sources{depositv1.SourceBalance}}
+	mkDeposit := depositv1.Deposit{
+		Amount:  deposit,
+		Sources: depositv1.Sources{depositv1.SourceBalance},
+	}
 
 	// Duplicate deployment id: create once, then re-create with the same id.
-	dupID := dv1.DeploymentID{Owner: owner.String(), DSeq: s.NextDSeq()}
-	dup := &dvbeta.MsgCreateDeployment{ID: dupID, Groups: groups, Hash: version, Deposit: mkDeposit}
+	dupID := dv1.DeploymentID{
+		Owner: owner.String(),
+		DSeq:  s.NextDSeq(),
+	}
+	dup := &dvbeta.MsgCreateDeployment{
+		ID:      dupID,
+		Groups:  groups,
+		Hash:    version,
+		Deposit: mkDeposit,
+	}
 	s.BroadcastOK(s.TenantSigner(), dup)
 	s.BroadcastExpectErr(s.TenantSigner(), dup)
 
 	// Operations against ids that were never created.
-	ghost := dv1.DeploymentID{Owner: owner.String(), DSeq: s.NextDSeq()}
-	ghostGroup := dv1.GroupID{Owner: ghost.Owner, DSeq: ghost.DSeq, GSeq: 1}
+	ghost := dv1.DeploymentID{
+		Owner: owner.String(),
+		DSeq:  s.NextDSeq(),
+	}
+	ghostGroup := dv1.GroupID{
+		Owner: ghost.Owner,
+		DSeq:  ghost.DSeq,
+		GSeq:  1,
+	}
 	s.BroadcastExpectErr(s.TenantSigner(), &dvbeta.MsgCloseDeployment{ID: ghost})
-	s.BroadcastExpectErr(s.TenantSigner(), &dvbeta.MsgUpdateDeployment{ID: ghost, Hash: version})
+	s.BroadcastExpectErr(s.TenantSigner(), &dvbeta.MsgUpdateDeployment{
+		ID:   ghost,
+		Hash: version,
+	})
 	s.BroadcastExpectErr(s.TenantSigner(), &dvbeta.MsgCloseGroup{ID: ghostGroup})
 	s.BroadcastExpectErr(s.TenantSigner(), &dvbeta.MsgPauseGroup{ID: ghostGroup})
 	s.logf("deployment negatives complete (duplicate create + missing-id close/update/closeGroup/pauseGroup rejected)")
@@ -136,18 +170,36 @@ func (dp deploymentPack) deploymentNegatives(s *Suite, groups dvbeta.GroupSpecs,
 // MsgCloseGroup and MsgCloseDeployment on scratch deployments owned by the tenant.
 func (dp deploymentPack) runLifecycle(s *Suite, groups dvbeta.GroupSpecs, version []byte, deposit sdk.Coin) {
 	mkDeposit := func() depositv1.Deposit {
-		return depositv1.Deposit{Amount: deposit, Sources: depositv1.Sources{depositv1.SourceBalance}}
+		return depositv1.Deposit{
+			Amount:  deposit,
+			Sources: depositv1.Sources{depositv1.SourceBalance},
+		}
 	}
 	create := func() dv1.DeploymentID {
-		id := dv1.DeploymentID{Owner: s.TenantAddr().String(), DSeq: s.NextDSeq()}
-		s.BroadcastOK(s.TenantSigner(), &dvbeta.MsgCreateDeployment{ID: id, Groups: groups, Hash: version, Deposit: mkDeposit()})
+		id := dv1.DeploymentID{
+			Owner: s.TenantAddr().String(),
+			DSeq:  s.NextDSeq(),
+		}
+		s.BroadcastOK(s.TenantSigner(), &dvbeta.MsgCreateDeployment{
+			ID:      id,
+			Groups:  groups,
+			Hash:    version,
+			Deposit: mkDeposit(),
+		})
 		return id
 	}
 
 	// Scratch deployment #1: update + group pause/start/close.
 	scratch := create()
-	s.BroadcastOK(s.TenantSigner(), &dvbeta.MsgUpdateDeployment{ID: scratch, Hash: bumpHash(version)})
-	gid := dv1.GroupID{Owner: scratch.Owner, DSeq: scratch.DSeq, GSeq: 1}
+	s.BroadcastOK(s.TenantSigner(), &dvbeta.MsgUpdateDeployment{
+		ID:   scratch,
+		Hash: bumpHash(version),
+	})
+	gid := dv1.GroupID{
+		Owner: scratch.Owner,
+		DSeq:  scratch.DSeq,
+		GSeq:  1,
+	}
 	s.BroadcastOK(s.TenantSigner(), &dvbeta.MsgPauseGroup{ID: gid})
 	s.BroadcastOK(s.TenantSigner(), &dvbeta.MsgStartGroup{ID: gid})
 	s.BroadcastOK(s.TenantSigner(), &dvbeta.MsgCloseGroup{ID: gid})
@@ -181,12 +233,18 @@ func createDeploymentFromSDL(s *Suite, signer string) dv1.DeploymentID {
 	pr, err := dvbeta.NewQueryClient(s.Conn).Params(s.Ctx, &dvbeta.QueryParamsRequest{})
 	require.NoError(s.T, err, "deployment Params")
 	groups, version := readSDLGroups(s, deploymentSDLPath(s))
-	id := dv1.DeploymentID{Owner: s.Addr(signer).String(), DSeq: s.NextDSeq()}
+	id := dv1.DeploymentID{
+		Owner: s.Addr(signer).String(),
+		DSeq:  s.NextDSeq(),
+	}
 	s.BroadcastOK(signer, &dvbeta.MsgCreateDeployment{
-		ID:      id,
-		Groups:  groups,
-		Hash:    version,
-		Deposit: depositv1.Deposit{Amount: deploymentMinDeposit(s, pr.Params), Sources: depositv1.Sources{depositv1.SourceBalance}},
+		ID:     id,
+		Groups: groups,
+		Hash:   version,
+		Deposit: depositv1.Deposit{
+			Amount:  deploymentMinDeposit(s, pr.Params),
+			Sources: depositv1.Sources{depositv1.SourceBalance},
+		},
 	})
 	return id
 }

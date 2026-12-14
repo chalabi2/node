@@ -205,7 +205,11 @@ func (b *Broadcaster) waitForTx(hash string, txBytes []byte, startHeight int64) 
 					// lagging or not answering GetTx. Keep the response conservative:
 					// it has the hash and height, but no DeliverTx events.
 					b.s.logf("tx %s found in block %d before GetTx returned it (last GetTx err: %v)", hash, height, lastGetTxErr)
-					return &sdk.TxResponse{TxHash: hash, Height: height, Code: 0}, nil
+					return &sdk.TxResponse{
+						TxHash: hash,
+						Height: height,
+						Code:   0,
+					}, nil
 				}
 			}
 			nextScanHeight = latest + 1

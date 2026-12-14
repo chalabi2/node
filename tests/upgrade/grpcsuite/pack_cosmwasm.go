@@ -122,11 +122,20 @@ func (cosmwasmPack) Run(s *Suite) {
 			CodeID:                   codeID,
 			NewInstantiatePermission: &allowEverybody,
 		},
-		&wasmtypes.MsgPinCodes{Authority: authority, CodeIDs: []uint64{codeID}},
-		&wasmtypes.MsgUnpinCodes{Authority: authority, CodeIDs: []uint64{codeID}},
+		&wasmtypes.MsgPinCodes{
+			Authority: authority,
+			CodeIDs:   []uint64{codeID},
+		},
+		&wasmtypes.MsgUnpinCodes{
+			Authority: authority,
+			CodeIDs:   []uint64{codeID},
+		},
 	)
 
-	s.BroadcastExpectErr("cosmwasm", &wasmtypes.MsgUpdateParams{Authority: actor.String(), Params: params.Params})
+	s.BroadcastExpectErr("cosmwasm", &wasmtypes.MsgUpdateParams{
+		Authority: actor.String(),
+		Params:    params.Params,
+	})
 	s.BroadcastExpectErr("cosmwasm", &wasmtypes.MsgSudoContract{
 		Authority: actor.String(),
 		Contract:  contract,
@@ -182,7 +191,12 @@ func latestWasmCodeID(s *Suite, q wasmtypes.QueryClient) uint64 {
 	var latest uint64
 	var next []byte
 	for {
-		resp, err := q.Codes(s.Ctx, &wasmtypes.QueryCodesRequest{Pagination: &sdkquery.PageRequest{Key: next, Limit: 100}})
+		resp, err := q.Codes(s.Ctx, &wasmtypes.QueryCodesRequest{
+			Pagination: &sdkquery.PageRequest{
+				Key:   next,
+				Limit: 100,
+			},
+		})
 		require.NoError(s.T, err, "wasm Codes")
 		for _, info := range resp.CodeInfos {
 			if info.CodeID > latest {
