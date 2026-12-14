@@ -136,7 +136,12 @@ func TestGRPCQueryProviders(t *testing.T) {
 		{
 			"query orders with pagination",
 			func() {
-				req = &types.QueryProvidersRequest{Pagination: &sdkquery.PageRequest{Limit: 1, Offset: 1}}
+				req = &types.QueryProvidersRequest{
+					Pagination: &sdkquery.PageRequest{
+						Limit:  1,
+						Offset: 1,
+					},
+				}
 			},
 			1,
 		},

@@ -27,7 +27,10 @@ type msgServer struct {
 // NewMsgServerImpl returns an implementation of the market MsgServer interface
 // for the provided Keeper.
 func NewMsgServerImpl(k keeper.IKeeper, mk mkeeper.IKeeper) types.MsgServer {
-	return &msgServer{provider: k, market: mk}
+	return &msgServer{
+		provider: k,
+		market:   mk,
+	}
 }
 
 var _ types.MsgServer = msgServer{}
