@@ -23,10 +23,19 @@ func (providerPack) Run(s *Suite) {
 	q := ptypes.NewQueryClient(s.Conn)
 
 	attrs := tattr.Attributes{
-		{Key: "region", Value: "us-west"},
-		{Key: "tier", Value: "community"},
+		{
+			Key:   "region",
+			Value: "us-west",
+		},
+		{
+			Key:   "tier",
+			Value: "community",
+		},
 	}
-	info := ptypes.Info{EMail: "ops@grpcsuite.test", Website: "https://grpcsuite.test"}
+	info := ptypes.Info{
+		EMail:   "ops@grpcsuite.test",
+		Website: "https://grpcsuite.test",
+	}
 
 	// Primary provider — registered and kept for the market/audit packs.
 	provider := s.FundAccountDefault("provider")
@@ -39,10 +48,13 @@ func (providerPack) Run(s *Suite) {
 
 	// MsgUpdateProvider — change host + attributes.
 	s.BroadcastOK("provider", &ptypes.MsgUpdateProvider{
-		Owner:      provider.String(),
-		HostURI:    "https://provider.grpcsuite.test:8444",
-		Attributes: append(attrs, tattr.Attribute{Key: "updated", Value: "true"}),
-		Info:       info,
+		Owner:   provider.String(),
+		HostURI: "https://provider.grpcsuite.test:8444",
+		Attributes: append(attrs, tattr.Attribute{
+			Key:   "updated",
+			Value: "true",
+		}),
+		Info: info,
 	})
 
 	// Queries — assert the provider reflects the update, and the list contains it.
@@ -52,7 +64,9 @@ func (providerPack) Run(s *Suite) {
 	require.Equal(s.T, "https://provider.grpcsuite.test:8444", pResp.Provider.HostURI, "host_uri should reflect the update")
 	require.True(s.T, providerHasAttribute(pResp.Provider, "updated"), "updated attribute should be present after update")
 
-	list, err := q.Providers(s.Ctx, &ptypes.QueryProvidersRequest{Pagination: &sdkquery.PageRequest{Limit: 100}})
+	list, err := q.Providers(s.Ctx, &ptypes.QueryProvidersRequest{
+		Pagination: &sdkquery.PageRequest{Limit: 100},
+	})
 	require.NoError(s.T, err, "Providers")
 	require.NotEmpty(s.T, list.Providers, "expected at least one provider")
 	found := false
@@ -63,7 +77,9 @@ func (providerPack) Run(s *Suite) {
 		}
 	}
 	require.True(s.T, found, "Providers list should include the registered provider")
-	paged, err := q.Providers(s.Ctx, &ptypes.QueryProvidersRequest{Pagination: &sdkquery.PageRequest{Limit: 1}})
+	paged, err := q.Providers(s.Ctx, &ptypes.QueryProvidersRequest{
+		Pagination: &sdkquery.PageRequest{Limit: 1},
+	})
 	require.NoError(s.T, err, "Providers (paginated)")
 	require.LessOrEqual(s.T, len(paged.Providers), 1, "pagination Limit=1 must cap results")
 
@@ -71,13 +87,19 @@ func (providerPack) Run(s *Suite) {
 
 	// Negative: re-registering an already-registered owner must be rejected.
 	s.BroadcastExpectErr("provider", &ptypes.MsgCreateProvider{
-		Owner: provider.String(), HostURI: "https://dup.grpcsuite.test:8443", Attributes: attrs, Info: info,
+		Owner:      provider.String(),
+		HostURI:    "https://dup.grpcsuite.test:8443",
+		Attributes: attrs,
+		Info:       info,
 	})
 
 	// Negative: updating from an account that is not a registered provider.
 	ghost := s.FundAccountDefault("provider-unregistered")
 	s.BroadcastExpectErr("provider-unregistered", &ptypes.MsgUpdateProvider{
-		Owner: ghost.String(), HostURI: "https://ghost.grpcsuite.test:8443", Attributes: attrs, Info: info,
+		Owner:      ghost.String(),
+		HostURI:    "https://ghost.grpcsuite.test:8443",
+		Attributes: attrs,
+		Info:       info,
 	})
 
 	// MsgDeleteProvider is intentionally disabled on-chain (providers cannot be

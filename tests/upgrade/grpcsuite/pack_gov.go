@@ -41,53 +41,80 @@ func (govParamsPack) Run(s *Suite) {
 		p, err := dvbeta.NewQueryClient(s.Conn).Params(s.Ctx, &dvbeta.QueryParamsRequest{})
 		require.NoError(s.T, err, "deployment Params")
 		require.NotNil(s.T, p, "deployment Params response")
-		msgs = append(msgs, &dvbeta.MsgUpdateParams{Authority: authority, Params: p.Params})
+		msgs = append(msgs, &dvbeta.MsgUpdateParams{
+			Authority: authority,
+			Params:    p.Params,
+		})
 	}
 	if d := s.Disc; d.HasModule("akash.market.v1beta5") {
 		p, err := mvbeta.NewQueryClient(s.Conn).Params(s.Ctx, &mvbeta.QueryParamsRequest{})
 		require.NoError(s.T, err, "market Params")
 		require.NotNil(s.T, p, "market Params response")
-		msgs = append(msgs, &mvbeta.MsgUpdateParams{Authority: authority, Params: p.Params})
+		msgs = append(msgs, &mvbeta.MsgUpdateParams{
+			Authority: authority,
+			Params:    p.Params,
+		})
 	}
 	if d := s.Disc; d.HasModule("akash.oracle.v2") {
 		p, err := oraclev2.NewQueryClient(s.Conn).Params(s.Ctx, &oraclev2.QueryParamsRequest{})
 		require.NoError(s.T, err, "oracle Params")
 		require.NotNil(s.T, p, "oracle Params response")
-		msgs = append(msgs, &oraclev2.MsgUpdateParams{Authority: authority, Params: p.Params})
+		msgs = append(msgs, &oraclev2.MsgUpdateParams{
+			Authority: authority,
+			Params:    p.Params,
+		})
 	}
 	if d := s.Disc; d.HasModule("akash.bme.v1") {
 		p, err := bmev1.NewQueryClient(s.Conn).Params(s.Ctx, &bmev1.QueryParamsRequest{})
 		require.NoError(s.T, err, "bme Params")
 		require.NotNil(s.T, p, "bme Params response")
-		msgs = append(msgs, &bmev1.MsgUpdateParams{Authority: authority, Params: p.Params})
+		msgs = append(msgs, &bmev1.MsgUpdateParams{
+			Authority: authority,
+			Params:    p.Params,
+		})
 	}
 	if d := s.Disc; d.HasModule("akash.wasm.v1") {
 		p, err := wasmv1.NewQueryClient(s.Conn).Params(s.Ctx, &wasmv1.QueryParamsRequest{})
 		require.NoError(s.T, err, "wasm Params")
 		require.NotNil(s.T, p, "wasm Params response")
-		msgs = append(msgs, &wasmv1.MsgUpdateParams{Authority: authority, Params: p.Params})
+		msgs = append(msgs, &wasmv1.MsgUpdateParams{
+			Authority: authority,
+			Params:    p.Params,
+		})
 	}
 	if d := s.Disc; d.HasModule("cosmwasm.wasm.v1") {
 		p, err := wasmtypes.NewQueryClient(s.Conn).Params(s.Ctx, &wasmtypes.QueryParamsRequest{})
 		require.NoError(s.T, err, "cosmwasm Params")
 		require.NotNil(s.T, p, "cosmwasm Params response")
-		msgs = append(msgs, &wasmtypes.MsgUpdateParams{Authority: authority, Params: p.Params})
+		msgs = append(msgs, &wasmtypes.MsgUpdateParams{
+			Authority: authority,
+			Params:    p.Params,
+		})
 	}
 	if d := s.Disc; d.HasModule("cosmos.auth.v1beta1") {
 		p, err := authtypes.NewQueryClient(s.Conn).Params(s.Ctx, &authtypes.QueryParamsRequest{})
 		require.NoError(s.T, err, "auth Params")
 		require.NotNil(s.T, p, "auth Params response")
-		msgs = append(msgs, &authtypes.MsgUpdateParams{Authority: authority, Params: p.Params})
+		msgs = append(msgs, &authtypes.MsgUpdateParams{
+			Authority: authority,
+			Params:    p.Params,
+		})
 	}
 	if d := s.Disc; d.HasModule("cosmos.bank.v1beta1") {
 		q := banktypes.NewQueryClient(s.Conn)
 		p, err := q.Params(s.Ctx, &banktypes.QueryParamsRequest{})
 		require.NoError(s.T, err, "bank Params")
 		require.NotNil(s.T, p, "bank Params response")
-		msgs = append(msgs, &banktypes.MsgUpdateParams{Authority: authority, Params: p.Params})
+		msgs = append(msgs, &banktypes.MsgUpdateParams{
+			Authority: authority,
+			Params:    p.Params,
+		})
 		msgs = append(msgs, banktypes.NewMsgSetSendEnabled(
 			authority,
-			[]*banktypes.SendEnabled{{Denom: s.Env.BondDenom, Enabled: true}},
+			[]*banktypes.SendEnabled{{
+				Denom:   s.Env.BondDenom,
+				Enabled: true,
+			}},
 			nil,
 		))
 	}
@@ -108,32 +135,47 @@ func (govParamsPack) Run(s *Suite) {
 		p, err := distrtypes.NewQueryClient(s.Conn).Params(s.Ctx, &distrtypes.QueryParamsRequest{})
 		require.NoError(s.T, err, "distribution Params")
 		require.NotNil(s.T, p, "distribution Params response")
-		msgs = append(msgs, &distrtypes.MsgUpdateParams{Authority: authority, Params: p.Params})
+		msgs = append(msgs, &distrtypes.MsgUpdateParams{
+			Authority: authority,
+			Params:    p.Params,
+		})
 	}
 	if d := s.Disc; d.HasModule("cosmos.gov.v1") {
 		p, err := govv1.NewQueryClient(s.Conn).Params(s.Ctx, &govv1.QueryParamsRequest{})
 		require.NoError(s.T, err, "gov Params")
 		require.NotNil(s.T, p, "gov Params response")
 		require.NotNil(s.T, p.Params, "gov params")
-		msgs = append(msgs, &govv1.MsgUpdateParams{Authority: authority, Params: govParamsForUpdate(*p.Params)})
+		msgs = append(msgs, &govv1.MsgUpdateParams{
+			Authority: authority,
+			Params:    govParamsForUpdate(*p.Params),
+		})
 	}
 	if d := s.Disc; d.HasModule("cosmos.mint.v1beta1") {
 		p, err := minttypes.NewQueryClient(s.Conn).Params(s.Ctx, &minttypes.QueryParamsRequest{})
 		require.NoError(s.T, err, "mint Params")
 		require.NotNil(s.T, p, "mint Params response")
-		msgs = append(msgs, &minttypes.MsgUpdateParams{Authority: authority, Params: p.Params})
+		msgs = append(msgs, &minttypes.MsgUpdateParams{
+			Authority: authority,
+			Params:    p.Params,
+		})
 	}
 	if d := s.Disc; d.HasModule("cosmos.slashing.v1beta1") {
 		p, err := slashingtypes.NewQueryClient(s.Conn).Params(s.Ctx, &slashingtypes.QueryParamsRequest{})
 		require.NoError(s.T, err, "slashing Params")
 		require.NotNil(s.T, p, "slashing Params response")
-		msgs = append(msgs, &slashingtypes.MsgUpdateParams{Authority: authority, Params: p.Params})
+		msgs = append(msgs, &slashingtypes.MsgUpdateParams{
+			Authority: authority,
+			Params:    p.Params,
+		})
 	}
 	if d := s.Disc; d.HasModule("cosmos.staking.v1beta1") {
 		p, err := stakingtypes.NewQueryClient(s.Conn).Params(s.Ctx, &stakingtypes.QueryParamsRequest{})
 		require.NoError(s.T, err, "staking Params")
 		require.NotNil(s.T, p, "staking Params response")
-		msgs = append(msgs, &stakingtypes.MsgUpdateParams{Authority: authority, Params: p.Params})
+		msgs = append(msgs, &stakingtypes.MsgUpdateParams{
+			Authority: authority,
+			Params:    p.Params,
+		})
 	}
 
 	if len(msgs) == 0 {

@@ -25,7 +25,10 @@ func (cosmosGovPack) Run(s *Suite) {
 	require.NoError(s.T, err, "gov Params")
 	require.NotNil(s.T, params.Params, "gov params")
 	minDeposit := s.govMinDeposit(gq)
-	noop := &govv1.MsgUpdateParams{Authority: s.GovAuthority(), Params: govParamsForUpdate(*params.Params)}
+	noop := &govv1.MsgUpdateParams{
+		Authority: s.GovAuthority(),
+		Params:    govParamsForUpdate(*params.Params),
+	}
 
 	title := fmt.Sprintf("grpcsuite gov weighted vote %d", s.LatestHeight())
 	pid := s.submitGovProposal(gq, title, initialGovDeposit(minDeposit), noop)
@@ -40,10 +43,15 @@ func (cosmosGovPack) Run(s *Suite) {
 	prop, err := gq.Proposal(s.Ctx, &govv1.QueryProposalRequest{ProposalId: pid})
 	require.NoError(s.T, err, "gov Proposal")
 	require.Equal(s.T, pid, prop.Proposal.Id)
-	props, err := gq.Proposals(s.Ctx, &govv1.QueryProposalsRequest{Pagination: &sdkquery.PageRequest{Limit: 10}})
+	props, err := gq.Proposals(s.Ctx, &govv1.QueryProposalsRequest{
+		Pagination: &sdkquery.PageRequest{Limit: 10},
+	})
 	require.NoError(s.T, err, "gov Proposals")
 	require.NotEmpty(s.T, props.Proposals, "gov proposals should not be empty")
-	vote, err := gq.Vote(s.Ctx, &govv1.QueryVoteRequest{ProposalId: pid, Voter: s.Env.FunderAddr.String()})
+	vote, err := gq.Vote(s.Ctx, &govv1.QueryVoteRequest{
+		ProposalId: pid,
+		Voter:      s.Env.FunderAddr.String(),
+	})
 	require.NoError(s.T, err, "gov Vote")
 	require.Equal(s.T, s.Env.FunderAddr.String(), vote.Vote.Voter)
 	votes, err := gq.Votes(s.Ctx, &govv1.QueryVotesRequest{
@@ -52,7 +60,10 @@ func (cosmosGovPack) Run(s *Suite) {
 	})
 	require.NoError(s.T, err, "gov Votes")
 	require.NotEmpty(s.T, votes.Votes, "proposal should have votes")
-	dep, err := gq.Deposit(s.Ctx, &govv1.QueryDepositRequest{ProposalId: pid, Depositor: s.Env.FunderAddr.String()})
+	dep, err := gq.Deposit(s.Ctx, &govv1.QueryDepositRequest{
+		ProposalId: pid,
+		Depositor:  s.Env.FunderAddr.String(),
+	})
 	require.NoError(s.T, err, "gov Deposit")
 	require.NotEmpty(s.T, dep.Deposit.Amount, "proposal deposit should not be empty")
 	deps, err := gq.Deposits(s.Ctx, &govv1.QueryDepositsRequest{
@@ -75,7 +86,10 @@ func (cosmosGovPack) Run(s *Suite) {
 
 	s.runLegacyGovV1Beta1(gq, minDeposit)
 
-	legacy, err := types.NewAnyWithValue(&govv1beta1.TextProposal{Title: "legacy", Description: "legacy"})
+	legacy, err := types.NewAnyWithValue(&govv1beta1.TextProposal{
+		Title:       "legacy",
+		Description: "legacy",
+	})
 	require.NoError(s.T, err, "pack legacy gov content")
 	s.BroadcastExpectErr(s.Env.Funder, govv1.NewMsgExecLegacyContent(legacy, s.GovAuthority()))
 	s.BroadcastExpectErr(s.Env.Funder, govv1.NewMsgVote(s.Env.FunderAddr, 9_999_999_999, govv1.OptionYes, "missing proposal"))

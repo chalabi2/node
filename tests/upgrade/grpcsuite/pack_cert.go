@@ -43,7 +43,10 @@ func (certPack) Run(s *Suite) {
 
 	// Certificates filtered by owner+serial; assert exactly one.
 	one, err := q.Certificates(s.Ctx, &cv1.QueryCertificatesRequest{
-		Filter: cv1.CertificateFilter{Owner: owner.String(), Serial: serial},
+		Filter: cv1.CertificateFilter{
+			Owner:  owner.String(),
+			Serial: serial,
+		},
 	})
 	require.NoError(s.T, err, "Certificates by owner+serial")
 	require.Len(s.T, one.Certificates, 1, "owner+serial should return exactly one cert")
@@ -51,9 +54,17 @@ func (certPack) Run(s *Suite) {
 	certNegatives(s, owner, serial)
 
 	// Revoke (kept last) and confirm the state transitions to revoked.
-	s.BroadcastOK("certowner", &cv1.MsgRevokeCertificate{ID: cv1.ID{Owner: owner.String(), Serial: serial}})
+	s.BroadcastOK("certowner", &cv1.MsgRevokeCertificate{
+		ID: cv1.ID{
+			Owner:  owner.String(),
+			Serial: serial,
+		},
+	})
 	rev, err := q.Certificates(s.Ctx, &cv1.QueryCertificatesRequest{
-		Filter: cv1.CertificateFilter{Owner: owner.String(), Serial: serial},
+		Filter: cv1.CertificateFilter{
+			Owner:  owner.String(),
+			Serial: serial,
+		},
 	})
 	require.NoError(s.T, err, "Certificates after revoke")
 	require.NotEmpty(s.T, rev.Certificates)
@@ -70,8 +81,14 @@ func certGenerate(s *Suite, owner sdk.AccAddress) (certPEM, pubPEM []byte) {
 	require.NoError(s.T, kpm.Generate(time.Now().Add(-time.Hour), time.Now().Add(365*24*time.Hour), nil), "generate cert")
 	certDER, _, pubDER, err := kpm.Read()
 	require.NoError(s.T, err, "read cert")
-	return pem.EncodeToMemory(&pem.Block{Type: cv1.PemBlkTypeCertificate, Bytes: certDER}),
-		pem.EncodeToMemory(&pem.Block{Type: cv1.PemBlkTypeECPublicKey, Bytes: pubDER})
+	return pem.EncodeToMemory(&pem.Block{
+			Type:  cv1.PemBlkTypeCertificate,
+			Bytes: certDER,
+		}),
+		pem.EncodeToMemory(&pem.Block{
+			Type:  cv1.PemBlkTypeECPublicKey,
+			Bytes: pubDER,
+		})
 }
 
 func certNegatives(s *Suite, owner sdk.AccAddress, serial string) {
@@ -83,8 +100,18 @@ func certNegatives(s *Suite, owner sdk.AccAddress, serial string) {
 		Pubkey: []byte("not-a-pubkey"),
 	})
 	// Revoke a serial that does not exist.
-	_, _ = s.BroadcastExpectErr("certowner", &cv1.MsgRevokeCertificate{ID: cv1.ID{Owner: owner.String(), Serial: "99999999999999999999"}})
+	_, _ = s.BroadcastExpectErr("certowner", &cv1.MsgRevokeCertificate{
+		ID: cv1.ID{
+			Owner:  owner.String(),
+			Serial: "99999999999999999999",
+		},
+	})
 	// Revoke with an owner that does not match the signer (signed by certowner).
 	other := s.FundAccountDefault("certother")
-	_, _ = s.BroadcastExpectErr("certowner", &cv1.MsgRevokeCertificate{ID: cv1.ID{Owner: other.String(), Serial: serial}})
+	_, _ = s.BroadcastExpectErr("certowner", &cv1.MsgRevokeCertificate{
+		ID: cv1.ID{
+			Owner:  other.String(),
+			Serial: serial,
+		},
+	})
 }

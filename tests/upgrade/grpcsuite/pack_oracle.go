@@ -25,7 +25,10 @@ func (oraclePack) Run(s *Suite) {
 	params := pr.Params
 	params.Sources = append(params.Sources, writer.String())
 	s.PassGovProposal("grpcsuite: authorize oracle price source",
-		&oraclev2.MsgUpdateParams{Authority: s.GovAuthority(), Params: params})
+		&oraclev2.MsgUpdateParams{
+			Authority: s.GovAuthority(),
+			Params:    params,
+		})
 
 	// Submit a price entry as the now-authorized source.
 	s.feedAKTPrice(3)
@@ -60,8 +63,11 @@ func (s *Suite) feedAKTPrice(price int64) {
 func (s *Suite) feedAKTPriceAs(signer string, addr sdk.AccAddress, price int64) {
 	s.T.Helper()
 	s.BroadcastOK(signer, &oraclev2.MsgAddPriceEntry{
-		Signer:    addr.String(),
-		ID:        oraclev2.DataID{Denom: sdkutil.DenomAkt, BaseDenom: sdkutil.DenomUSD},
+		Signer: addr.String(),
+		ID: oraclev2.DataID{
+			Denom:     sdkutil.DenomAkt,
+			BaseDenom: sdkutil.DenomUSD,
+		},
 		Price:     sdkmath.LegacyNewDec(price),
 		Timestamp: s.LatestBlockTime(),
 	})
@@ -72,15 +78,21 @@ func oracleNegatives(s *Suite) {
 	// Unauthorized account (not in Params.Sources) submitting a price.
 	unauth := s.FundAccountDefault("pricewriter-unauth")
 	s.BroadcastExpectErr("pricewriter-unauth", &oraclev2.MsgAddPriceEntry{
-		Signer:    unauth.String(),
-		ID:        oraclev2.DataID{Denom: sdkutil.DenomAkt, BaseDenom: sdkutil.DenomUSD},
+		Signer: unauth.String(),
+		ID: oraclev2.DataID{
+			Denom:     sdkutil.DenomAkt,
+			BaseDenom: sdkutil.DenomUSD,
+		},
 		Price:     sdkmath.LegacyNewDec(1),
 		Timestamp: s.LatestBlockTime(),
 	})
 	// Authorized writer, but an unsupported denom pair (only AKT/USD is accepted).
 	s.BroadcastExpectErr("pricewriter", &oraclev2.MsgAddPriceEntry{
-		Signer:    s.Addr("pricewriter").String(),
-		ID:        oraclev2.DataID{Denom: "uatom", BaseDenom: sdkutil.DenomUSD},
+		Signer: s.Addr("pricewriter").String(),
+		ID: oraclev2.DataID{
+			Denom:     "uatom",
+			BaseDenom: sdkutil.DenomUSD,
+		},
 		Price:     sdkmath.LegacyNewDec(1),
 		Timestamp: s.LatestBlockTime(),
 	})

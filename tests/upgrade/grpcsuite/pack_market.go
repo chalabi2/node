@@ -47,7 +47,11 @@ func (mp marketPack) Run(s *Suite) {
 	require.NotEmpty(s.T, orderResp.Order.Spec.Resources, "order spec should carry resources")
 
 	orders, err := q.Orders(s.Ctx, &mvbeta.QueryOrdersRequest{
-		Filters:    mvbeta.OrderFilters{Owner: depID.Owner, DSeq: depID.DSeq, State: mvbeta.OrderOpen.String()},
+		Filters: mvbeta.OrderFilters{
+			Owner: depID.Owner,
+			DSeq:  depID.DSeq,
+			State: mvbeta.OrderOpen.String(),
+		},
 		Pagination: &sdkquery.PageRequest{Limit: 50},
 	})
 	require.NoError(s.T, err, "Orders")
@@ -66,7 +70,11 @@ func (mp marketPack) Run(s *Suite) {
 	require.NotEmpty(s.T, bidResp.EscrowAccount.ID.XID, "bid should have an escrow account")
 
 	bids, err := q.Bids(s.Ctx, &mvbeta.QueryBidsRequest{
-		Filters:    mvbeta.BidFilters{Owner: depID.Owner, DSeq: depID.DSeq, Provider: providerAddr.String()},
+		Filters: mvbeta.BidFilters{
+			Owner:    depID.Owner,
+			DSeq:     depID.DSeq,
+			Provider: providerAddr.String(),
+		},
 		Pagination: &sdkquery.PageRequest{Limit: 50},
 	})
 	require.NoError(s.T, err, "Bids")
@@ -78,8 +86,11 @@ func (mp marketPack) Run(s *Suite) {
 	// Tenant accepts the bid -> creates a lease.
 	s.BroadcastOK(s.TenantSigner(), &mvbeta.MsgCreateLease{BidID: bidA.ID})
 	leaseA := mv1.LeaseID{
-		Owner: bidA.ID.Owner, DSeq: bidA.ID.DSeq, GSeq: bidA.ID.GSeq,
-		OSeq: bidA.ID.OSeq, Provider: bidA.ID.Provider,
+		Owner:    bidA.ID.Owner,
+		DSeq:     bidA.ID.DSeq,
+		GSeq:     bidA.ID.GSeq,
+		OSeq:     bidA.ID.OSeq,
+		Provider: bidA.ID.Provider,
 	}
 
 	// Lease queries: assert content.
@@ -89,7 +100,11 @@ func (mp marketPack) Run(s *Suite) {
 	require.Equal(s.T, mv1.LeaseActive, leaseResp.Lease.State, "new lease should be active")
 
 	leases, err := q.Leases(s.Ctx, &mvbeta.QueryLeasesRequest{
-		Filters:    mv1.LeaseFilters{Owner: depID.Owner, DSeq: depID.DSeq, State: mv1.LeaseActive.String()},
+		Filters: mv1.LeaseFilters{
+			Owner: depID.Owner,
+			DSeq:  depID.DSeq,
+			State: mv1.LeaseActive.String(),
+		},
 		Pagination: &sdkquery.PageRequest{Limit: 50},
 	})
 	require.NoError(s.T, err, "Leases")
@@ -113,14 +128,20 @@ func (mp marketPack) Run(s *Suite) {
 	require.Error(s.T, err, "LeaseStartReclaim should be rejected for a non-reclamation lease")
 
 	// Close the lease (tenant). Reason must be in the lease-closed-reason range.
-	s.BroadcastOK(s.TenantSigner(), &mvbeta.MsgCloseLease{ID: leaseA, Reason: mv1.LeaseClosedReasonDecommissioned})
+	s.BroadcastOK(s.TenantSigner(), &mvbeta.MsgCloseLease{
+		ID:     leaseA,
+		Reason: mv1.LeaseClosedReasonDecommissioned,
+	})
 
 	// --- order B: bid then close the bid (un-leased) ---
 	depB := createDeploymentFromSDL(s, s.TenantSigner())
 	orderB := s.findOrder(q, depB.Owner, depB.DSeq)
 	bidB := s.newBid(q, orderB, providerAddr.String())
 	s.BroadcastOK("provider", bidB)
-	s.BroadcastOK("provider", &mvbeta.MsgCloseBid{ID: bidB.ID, Reason: mv1.LeaseClosedReasonDecommissioned})
+	s.BroadcastOK("provider", &mvbeta.MsgCloseBid{
+		ID:     bidB.ID,
+		Reason: mv1.LeaseClosedReasonDecommissioned,
+	})
 	s.logf("market lifecycle complete (bid/lease/withdraw/closeLease/closeBid)")
 
 	// Negative / edge cases.
@@ -145,12 +166,21 @@ func (marketPack) marketNegatives(s *Suite, q mvbeta.QueryClient, providerAddr s
 	// Fresh open order to derive a structurally-valid bid for the price-too-high case.
 	depN := createDeploymentFromSDL(s, s.TenantSigner())
 	orderN := s.findOrder(q, depN.Owner, depN.DSeq)
-	deposit := depositv1.Deposit{Amount: s.marketBidDeposit(q), Sources: depositv1.Sources{depositv1.SourceBalance}}
+	deposit := depositv1.Deposit{
+		Amount:  s.marketBidDeposit(q),
+		Sources: depositv1.Sources{depositv1.SourceBalance},
+	}
 	offer := resourcesOfferFrom(orderN.Spec)
 
 	// 1. Bid on a non-existent order (bogus dseq).
 	s.BroadcastExpectErr("provider", &mvbeta.MsgCreateBid{
-		ID:             mv1.BidID{Owner: orderN.ID.Owner, DSeq: orderN.ID.DSeq + 9_000_000, GSeq: 1, OSeq: 1, Provider: providerAddr},
+		ID: mv1.BidID{
+			Owner:    orderN.ID.Owner,
+			DSeq:     orderN.ID.DSeq + 9_000_000,
+			GSeq:     1,
+			OSeq:     1,
+			Provider: providerAddr,
+		},
 		Price:          orderN.Spec.Price(),
 		Deposit:        deposit,
 		ResourcesOffer: offer,
@@ -160,7 +190,13 @@ func (marketPack) marketNegatives(s *Suite, q mvbeta.QueryClient, providerAddr s
 	max := orderN.Spec.Price()
 	tooHigh := sdk.NewDecCoinFromDec(max.Denom, max.Amount.MulInt64(1_000_000))
 	s.BroadcastExpectErr("provider", &mvbeta.MsgCreateBid{
-		ID:             mv1.BidID{Owner: orderN.ID.Owner, DSeq: orderN.ID.DSeq, GSeq: orderN.ID.GSeq, OSeq: orderN.ID.OSeq, Provider: providerAddr},
+		ID: mv1.BidID{
+			Owner:    orderN.ID.Owner,
+			DSeq:     orderN.ID.DSeq,
+			GSeq:     orderN.ID.GSeq,
+			OSeq:     orderN.ID.OSeq,
+			Provider: providerAddr,
+		},
 		Price:          tooHigh,
 		Deposit:        deposit,
 		ResourcesOffer: offer,
@@ -168,18 +204,36 @@ func (marketPack) marketNegatives(s *Suite, q mvbeta.QueryClient, providerAddr s
 
 	// 3. Create a lease referencing a non-existent bid.
 	s.BroadcastExpectErr(s.TenantSigner(), &mvbeta.MsgCreateLease{
-		BidID: mv1.BidID{Owner: orderN.ID.Owner, DSeq: orderN.ID.DSeq + 8_000_000, GSeq: 1, OSeq: 1, Provider: providerAddr},
+		BidID: mv1.BidID{
+			Owner:    orderN.ID.Owner,
+			DSeq:     orderN.ID.DSeq + 8_000_000,
+			GSeq:     1,
+			OSeq:     1,
+			Provider: providerAddr,
+		},
 	})
 
 	// 4. Close a lease with an invalid (out-of-range) reason.
 	s.BroadcastExpectErr(s.TenantSigner(), &mvbeta.MsgCloseLease{
-		ID:     mv1.LeaseID{Owner: orderN.ID.Owner, DSeq: orderN.ID.DSeq, GSeq: 1, OSeq: 1, Provider: providerAddr},
+		ID: mv1.LeaseID{
+			Owner:    orderN.ID.Owner,
+			DSeq:     orderN.ID.DSeq,
+			GSeq:     1,
+			OSeq:     1,
+			Provider: providerAddr,
+		},
 		Reason: 0,
 	})
 
 	// 5. Withdraw from a non-existent lease.
 	s.BroadcastExpectErr("provider", &mvbeta.MsgWithdrawLease{
-		ID: mv1.LeaseID{Owner: orderN.ID.Owner, DSeq: orderN.ID.DSeq + 7_000_000, GSeq: 1, OSeq: 1, Provider: providerAddr},
+		ID: mv1.LeaseID{
+			Owner:    orderN.ID.Owner,
+			DSeq:     orderN.ID.DSeq + 7_000_000,
+			GSeq:     1,
+			OSeq:     1,
+			Provider: providerAddr,
+		},
 	})
 	s.logf("market negatives complete (missing order/bid/lease + over-max price + invalid close reason rejected)")
 }
@@ -201,7 +255,10 @@ func (s *Suite) findOrder(q mvbeta.QueryClient, owner string, dseq uint64) mvbet
 	defer cancel()
 	for {
 		resp, err := q.Orders(ctx, &mvbeta.QueryOrdersRequest{
-			Filters:    mvbeta.OrderFilters{Owner: owner, DSeq: dseq},
+			Filters: mvbeta.OrderFilters{
+				Owner: owner,
+				DSeq:  dseq,
+			},
 			Pagination: &sdkquery.PageRequest{Limit: 10},
 		})
 		if err == nil && len(resp.Orders) > 0 {
@@ -221,11 +278,17 @@ func (s *Suite) newBid(q mvbeta.QueryClient, order mvbeta.Order, provider string
 	s.T.Helper()
 	return &mvbeta.MsgCreateBid{
 		ID: mv1.BidID{
-			Owner: order.ID.Owner, DSeq: order.ID.DSeq, GSeq: order.ID.GSeq,
-			OSeq: order.ID.OSeq, Provider: provider,
+			Owner:    order.ID.Owner,
+			DSeq:     order.ID.DSeq,
+			GSeq:     order.ID.GSeq,
+			OSeq:     order.ID.OSeq,
+			Provider: provider,
 		},
-		Price:          order.Spec.Price(),
-		Deposit:        depositv1.Deposit{Amount: s.marketBidDeposit(q), Sources: depositv1.Sources{depositv1.SourceBalance}},
+		Price: order.Spec.Price(),
+		Deposit: depositv1.Deposit{
+			Amount:  s.marketBidDeposit(q),
+			Sources: depositv1.Sources{depositv1.SourceBalance},
+		},
 		ResourcesOffer: resourcesOfferFrom(order.Spec),
 	}
 }
@@ -233,7 +296,10 @@ func (s *Suite) newBid(q mvbeta.QueryClient, order mvbeta.Order, provider string
 func resourcesOfferFrom(spec dvbeta.GroupSpec) mvbeta.ResourcesOffer {
 	offer := make(mvbeta.ResourcesOffer, 0, len(spec.Resources))
 	for _, ru := range spec.Resources {
-		offer = append(offer, mvbeta.ResourceOffer{Resources: ru.Resources, Count: ru.Count})
+		offer = append(offer, mvbeta.ResourceOffer{
+			Resources: ru.Resources,
+			Count:     ru.Count,
+		})
 	}
 	return offer
 }

@@ -32,7 +32,9 @@ func (s *Suite) primaryValidator() stakingtypes.Validator {
 	})
 	require.NoError(s.T, err, "staking Validators (bonded)")
 	if len(resp.Validators) == 0 {
-		resp, err = q.Validators(s.Ctx, &stakingtypes.QueryValidatorsRequest{Pagination: &sdkquery.PageRequest{Limit: 1}})
+		resp, err = q.Validators(s.Ctx, &stakingtypes.QueryValidatorsRequest{
+			Pagination: &sdkquery.PageRequest{Limit: 1},
+		})
 		require.NoError(s.T, err, "staking Validators")
 	}
 	require.NotEmpty(s.T, resp.Validators, "expected at least one staking validator")

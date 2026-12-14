@@ -33,33 +33,45 @@ func (escrowPack) Run(s *Suite) {
 
 	// MsgAccountDeposit — the signer need not be the account owner.
 	s.BroadcastOK(s.TenantSigner(), &ev1.MsgAccountDeposit{
-		Signer:  s.TenantAddr().String(),
-		ID:      accountID,
-		Deposit: depositv1.Deposit{Amount: depositCoin, Sources: depositv1.Sources{depositv1.SourceBalance}},
+		Signer: s.TenantAddr().String(),
+		ID:     accountID,
+		Deposit: depositv1.Deposit{
+			Amount:  depositCoin,
+			Sources: depositv1.Sources{depositv1.SourceBalance},
+		},
 	})
 
 	q := ev1.NewQueryClient(s.Conn)
 
 	// Accounts: the deposit above proved the specific account exists; assert the
 	// account set is non-empty and that the pagination Limit caps results.
-	accts, err := q.Accounts(s.Ctx, &ev1.QueryAccountsRequest{Pagination: &sdkquery.PageRequest{Limit: 100}})
+	accts, err := q.Accounts(s.Ctx, &ev1.QueryAccountsRequest{
+		Pagination: &sdkquery.PageRequest{Limit: 100},
+	})
 	require.NoError(s.T, err, "escrow Accounts")
 	require.NotEmpty(s.T, accts.Accounts, "there should be escrow accounts")
-	paged, err := q.Accounts(s.Ctx, &ev1.QueryAccountsRequest{Pagination: &sdkquery.PageRequest{Limit: 1}})
+	paged, err := q.Accounts(s.Ctx, &ev1.QueryAccountsRequest{
+		Pagination: &sdkquery.PageRequest{Limit: 1},
+	})
 	require.NoError(s.T, err, "escrow Accounts (paginated)")
 	require.LessOrEqual(s.T, len(paged.Accounts), 1, "pagination Limit=1 must cap results")
 
 	// Payments (paginated).
-	_, err = q.Payments(s.Ctx, &ev1.QueryPaymentsRequest{Pagination: &sdkquery.PageRequest{Limit: 10}})
+	_, err = q.Payments(s.Ctx, &ev1.QueryPaymentsRequest{
+		Pagination: &sdkquery.PageRequest{Limit: 10},
+	})
 	require.NoError(s.T, err, "escrow Payments")
 
 	// Negative: deposit to an account id that does not exist.
 	bogus := accountID
 	bogus.XID = "akash1nonexistentnonexistentnonexistentnn/999999999"
 	s.BroadcastExpectErr(s.TenantSigner(), &ev1.MsgAccountDeposit{
-		Signer:  s.TenantAddr().String(),
-		ID:      bogus,
-		Deposit: depositv1.Deposit{Amount: depositCoin, Sources: depositv1.Sources{depositv1.SourceBalance}},
+		Signer: s.TenantAddr().String(),
+		ID:     bogus,
+		Deposit: depositv1.Deposit{
+			Amount:  depositCoin,
+			Sources: depositv1.Sources{depositv1.SourceBalance},
+		},
 	})
 
 	s.logf("escrow deposit complete (account xid %s)", accountID.XID)

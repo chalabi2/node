@@ -23,8 +23,14 @@ func (auditPack) Run(s *Suite) {
 	auditor := s.FundAccountDefault("auditor")
 
 	attrs := tattr.Attributes{
-		{Key: "region", Value: "us-west"},
-		{Key: "audited", Value: "true"},
+		{
+			Key:   "region",
+			Value: "us-west",
+		},
+		{
+			Key:   "audited",
+			Value: "true",
+		},
 	}
 
 	// Auditor attests the provider's attributes.
@@ -38,20 +44,31 @@ func (auditPack) Run(s *Suite) {
 	// delete below removes them.
 	q := av1.NewQueryClient(s.Conn)
 
-	all, err := q.AllProvidersAttributes(s.Ctx, &av1.QueryAllProvidersAttributesRequest{Pagination: &sdkquery.PageRequest{Limit: 100}})
+	all, err := q.AllProvidersAttributes(s.Ctx, &av1.QueryAllProvidersAttributesRequest{
+		Pagination: &sdkquery.PageRequest{Limit: 100},
+	})
 	require.NoError(s.T, err, "AllProvidersAttributes")
 	require.NotEmpty(s.T, all.Providers, "expected at least one audited provider")
 
-	pa, err := q.ProviderAttributes(s.Ctx, &av1.QueryProviderAttributesRequest{Owner: provider.String(), Pagination: &sdkquery.PageRequest{Limit: 50}})
+	pa, err := q.ProviderAttributes(s.Ctx, &av1.QueryProviderAttributesRequest{
+		Owner:      provider.String(),
+		Pagination: &sdkquery.PageRequest{Limit: 50},
+	})
 	require.NoError(s.T, err, "ProviderAttributes")
 	require.NotEmpty(s.T, pa.Providers, "provider should have audited attributes")
 	require.Equal(s.T, provider.String(), pa.Providers[0].Owner, "ProviderAttributes should be scoped to the provider")
 
-	pca, err := q.ProviderAuditorAttributes(s.Ctx, &av1.QueryProviderAuditorRequest{Owner: provider.String(), Auditor: auditor.String()})
+	pca, err := q.ProviderAuditorAttributes(s.Ctx, &av1.QueryProviderAuditorRequest{
+		Owner:   provider.String(),
+		Auditor: auditor.String(),
+	})
 	require.NoError(s.T, err, "ProviderAuditorAttributes")
 	require.NotEmpty(s.T, pca.Providers, "auditor should have attested the provider")
 
-	aa, err := q.AuditorAttributes(s.Ctx, &av1.QueryAuditorAttributesRequest{Auditor: auditor.String(), Pagination: &sdkquery.PageRequest{Limit: 50}})
+	aa, err := q.AuditorAttributes(s.Ctx, &av1.QueryAuditorAttributesRequest{
+		Auditor:    auditor.String(),
+		Pagination: &sdkquery.PageRequest{Limit: 50},
+	})
 	require.NoError(s.T, err, "AuditorAttributes")
 	require.NotEmpty(s.T, aa.Providers, "auditor should have audited providers")
 
@@ -75,9 +92,12 @@ func auditNegatives(s *Suite, providerSigner string, auditor sdk.AccAddress) {
 	// for both sign and delete.
 	other := s.FundAccountDefault("auditor2")
 	s.BroadcastExpectErr("auditor", &av1.MsgSignProviderAttributes{
-		Owner:      provider,
-		Auditor:    other.String(),
-		Attributes: tattr.Attributes{{Key: "region", Value: "us-west"}},
+		Owner:   provider,
+		Auditor: other.String(),
+		Attributes: tattr.Attributes{{
+			Key:   "region",
+			Value: "us-west",
+		}},
 	})
 	s.BroadcastExpectErr("auditor", &av1.MsgDeleteProviderAttributes{
 		Owner:   provider,

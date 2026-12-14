@@ -33,7 +33,11 @@ func (bmePack) Run(s *Suite) {
 
 	// Seed the vault with AKT from a funded account (gov-gated).
 	s.PassGovProposal("grpcsuite: fund bme vault",
-		&bmev1.MsgFundVault{Authority: s.GovAuthority(), Amount: akt(10_000_000), Source: actor.String()})
+		&bmev1.MsgFundVault{
+			Authority: s.GovAuthority(),
+			Amount:    akt(10_000_000),
+			Source:    actor.String(),
+		})
 
 	// Re-feed a fresh AKT price: the gov proposal above consumed several seconds and
 	// bme refuses to queue conversions when the oracle price is not healthy.
@@ -44,9 +48,22 @@ func (bmePack) Run(s *Suite) {
 	// exercised over gRPC and must either execute or be correctly rejected by the
 	// circuit breaker (only minting ACT is typically enabled on main).
 	tolerate := []string{"circuit breaker", "collateral", "insufficient"}
-	s.BroadcastTolerant("bme", tolerate, &bmev1.MsgMintACT{Owner: actor.String(), To: actor.String(), CoinsToBurn: akt(1_000_000)})
-	s.BroadcastTolerant("bme", tolerate, &bmev1.MsgBurnACT{Owner: actor.String(), To: actor.String(), CoinsToBurn: act(1_000_000)})
-	s.BroadcastTolerant("bme", tolerate, &bmev1.MsgBurnMint{Owner: actor.String(), To: actor.String(), CoinsToBurn: akt(1_000_000), DenomToMint: sdkutil.DenomUact})
+	s.BroadcastTolerant("bme", tolerate, &bmev1.MsgMintACT{
+		Owner:       actor.String(),
+		To:          actor.String(),
+		CoinsToBurn: akt(1_000_000),
+	})
+	s.BroadcastTolerant("bme", tolerate, &bmev1.MsgBurnACT{
+		Owner:       actor.String(),
+		To:          actor.String(),
+		CoinsToBurn: act(1_000_000),
+	})
+	s.BroadcastTolerant("bme", tolerate, &bmev1.MsgBurnMint{
+		Owner:       actor.String(),
+		To:          actor.String(),
+		CoinsToBurn: akt(1_000_000),
+		DenomToMint: sdkutil.DenomUact,
+	})
 
 	// Queries: every bme query RPC with real inputs.
 	vs, err := q.VaultState(s.Ctx, &bmev1.QueryVaultStateRequest{})
@@ -54,7 +71,9 @@ func (bmePack) Run(s *Suite) {
 	require.NotNil(s.T, vs, "VaultState response")
 	st := s.bmeStatusWithFreshPrice(q)
 	require.False(s.T, st.CollateralRatio.IsNil(), "Status should expose a collateral ratio")
-	_, err = q.LedgerRecords(s.Ctx, &bmev1.QueryLedgerRecordsRequest{Pagination: &sdkquery.PageRequest{Limit: 10}})
+	_, err = q.LedgerRecords(s.Ctx, &bmev1.QueryLedgerRecordsRequest{
+		Pagination: &sdkquery.PageRequest{Limit: 10},
+	})
 	require.NoError(s.T, err, "LedgerRecords")
 	_, err = q.Params(s.Ctx, &bmev1.QueryParamsRequest{})
 	require.NoError(s.T, err, "bme Params")
@@ -97,11 +116,15 @@ func bmeNegatives(s *Suite, actor sdk.AccAddress) {
 	s.T.Helper()
 	// Zero amount to burn — rejected by validation.
 	s.BroadcastExpectErr("bme", &bmev1.MsgMintACT{
-		Owner: actor.String(), To: actor.String(), CoinsToBurn: sdk.NewInt64Coin(sdkutil.DenomUakt, 0),
+		Owner:       actor.String(),
+		To:          actor.String(),
+		CoinsToBurn: sdk.NewInt64Coin(sdkutil.DenomUakt, 0),
 	})
 	// MsgFundVault is gov-gated; broadcasting it directly (authority = a normal
 	// account, not the gov module account) must be rejected.
 	s.BroadcastExpectErr("bme", &bmev1.MsgFundVault{
-		Authority: actor.String(), Amount: sdk.NewInt64Coin(sdkutil.DenomUakt, 1_000_000), Source: actor.String(),
+		Authority: actor.String(),
+		Amount:    sdk.NewInt64Coin(sdkutil.DenomUakt, 1_000_000),
+		Source:    actor.String(),
 	})
 }

@@ -27,7 +27,10 @@ func (cosmosFeegrantPack) Run(s *Suite) {
 	require.NoError(s.T, err, "build feegrant MsgGrantAllowance")
 	s.BroadcastOK("cosmos-feegrant-granter", msg)
 
-	allowance, err := q.Allowance(s.Ctx, &feegrant.QueryAllowanceRequest{Granter: granter.String(), Grantee: grantee.String()})
+	allowance, err := q.Allowance(s.Ctx, &feegrant.QueryAllowanceRequest{
+		Granter: granter.String(),
+		Grantee: grantee.String(),
+	})
 	require.NoError(s.T, err, "feegrant Allowance")
 	require.NotNil(s.T, allowance.Allowance, "expected fee allowance")
 	byGrantee, err := q.Allowances(s.Ctx, &feegrant.QueryAllowancesRequest{
@@ -52,7 +55,10 @@ func (cosmosFeegrantPack) Run(s *Suite) {
 
 	revoke := feegrant.NewMsgRevokeAllowance(granter, grantee)
 	s.BroadcastOK("cosmos-feegrant-granter", &revoke)
-	_, err = q.Allowance(s.Ctx, &feegrant.QueryAllowanceRequest{Granter: granter.String(), Grantee: grantee.String()})
+	_, err = q.Allowance(s.Ctx, &feegrant.QueryAllowanceRequest{
+		Granter: granter.String(),
+		Grantee: grantee.String(),
+	})
 	require.Error(s.T, err, "feegrant Allowance should fail after revoke")
 	missing := feegrant.NewMsgRevokeAllowance(granter, grantee)
 	s.BroadcastExpectErr("cosmos-feegrant-granter", &missing)

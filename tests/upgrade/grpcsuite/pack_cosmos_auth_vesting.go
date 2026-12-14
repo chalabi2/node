@@ -30,7 +30,9 @@ func (cosmosAuthVestingPack) Run(s *Suite) {
 	byID, err := q.AccountAddressByID(s.Ctx, &authtypes.QueryAccountAddressByIDRequest{AccountId: info.Info.AccountNumber})
 	require.NoError(s.T, err, "auth AccountAddressByID")
 	require.Equal(s.T, s.Env.FunderAddr.String(), byID.AccountAddress)
-	accounts, err := q.Accounts(s.Ctx, &authtypes.QueryAccountsRequest{Pagination: &sdkquery.PageRequest{Limit: 10}})
+	accounts, err := q.Accounts(s.Ctx, &authtypes.QueryAccountsRequest{
+		Pagination: &sdkquery.PageRequest{Limit: 10},
+	})
 	require.NoError(s.T, err, "auth Accounts")
 	require.NotEmpty(s.T, accounts.Accounts, "auth Accounts should not be empty")
 	_, err = q.Params(s.Ctx, &authtypes.QueryParamsRequest{})
@@ -73,7 +75,10 @@ func (cosmosAuthVestingPack) Run(s *Suite) {
 		s.Env.FunderAddr,
 		periodic,
 		now.Unix(),
-		[]vestingtypes.Period{{Length: int64(time.Hour.Seconds()), Amount: cosmosCoins(s.Env.BondDenom, 1_000_000)}},
+		[]vestingtypes.Period{{
+			Length: int64(time.Hour.Seconds()),
+			Amount: cosmosCoins(s.Env.BondDenom, 1_000_000),
+		}},
 	))
 
 	requireAccountType(s, q, continuous.String(), "ContinuousVestingAccount")
