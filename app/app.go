@@ -66,7 +66,9 @@ import (
 	"pkg.akt.dev/node/v2/util/partialord"
 	"pkg.akt.dev/node/v2/x/bme"
 	"pkg.akt.dev/node/v2/x/escrow"
+	"pkg.akt.dev/node/v2/x/market"
 	"pkg.akt.dev/node/v2/x/oracle"
+	"pkg.akt.dev/node/v2/x/verification"
 	awasm "pkg.akt.dev/node/v2/x/wasm"
 	// unnamed import of statik for swagger UI support
 	_ "pkg.akt.dev/node/v2/client/docs/statik"
@@ -414,7 +416,13 @@ func orderEndBlockers(modules []string) []string {
 	// Staking must be after gov. Hold must run right after staking: it moves
 	// the unbonded coins staking just paid to pending wallets, before any other
 	// module can touch them.
-	ord.FirstElements(govtypes.ModuleName, stakingtypes.ModuleName, htypes.ModuleName)
+	ord.FirstElements(
+		market.ModuleName,
+		verification.ModuleName,
+		govtypes.ModuleName,
+		stakingtypes.ModuleName,
+		htypes.ModuleName,
+	)
 
 	return ord.TotalOrdering()
 }
