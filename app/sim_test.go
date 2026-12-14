@@ -203,7 +203,10 @@ func TestAppImportExport(t *testing.T) {
 
 	ctxA := appA.NewContextLegacy(true, cmtproto.Header{Height: appA.LastBlockHeight()})
 	// A chain started from this export runs InitChain at its initial height.
-	ctxB := appB.NewContextLegacy(true, cmtproto.Header{Height: exported.Height, Time: appA.GetContextForCheckTx(nil).BlockTime()})
+	ctxB := appB.NewContextLegacy(true, cmtproto.Header{
+		Height: exported.Height,
+		Time:   appA.GetContextForCheckTx(nil).BlockTime(),
+	})
 
 	initReq := &abci.RequestInitChain{
 		AppStateBytes: exported.AppState,
