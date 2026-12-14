@@ -17,7 +17,7 @@ import (
 	types "pkg.akt.dev/go/node/hold/v1"
 	"pkg.akt.dev/go/sdkutil"
 
-	"pkg.akt.dev/node/v2/x/hold/simulation"
+	"pkg.akt.dev/node/v3/x/hold/simulation"
 )
 
 var holdAddress = authtypes.NewModuleAddress(types.ModuleName).String()

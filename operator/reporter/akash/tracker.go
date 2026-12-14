@@ -16,7 +16,7 @@ import (
 
 	sinkv1 "pkg.akt.dev/go/node/sink/v1"
 
-	"pkg.akt.dev/node/v2/operator/reporter/sinkid"
+	"pkg.akt.dev/node/v3/operator/reporter/sinkid"
 )
 
 // maxClockSkew is how far ahead of the local clock a block time may be.

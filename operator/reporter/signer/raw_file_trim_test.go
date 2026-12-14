@@ -11,7 +11,7 @@ import (
 	"github.com/cosmos/cosmos-sdk/types/bech32"
 	"github.com/stretchr/testify/require"
 
-	"pkg.akt.dev/node/v2/operator/reporter/signer"
+	"pkg.akt.dev/node/v3/operator/reporter/signer"
 )
 
 // Expectations were observed through the actual TS loadSigner on 300 files:

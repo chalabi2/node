@@ -7,7 +7,7 @@ import (
 
 	"github.com/gagliardetto/solana-go"
 
-	"pkg.akt.dev/node/v2/operator/reporter/sinkid"
+	"pkg.akt.dev/node/v3/operator/reporter/sinkid"
 )
 
 // PDA returns the program address for seeds. It panics when a seed is longer than 32 bytes or there are more than 16 seeds,

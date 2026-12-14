@@ -14,8 +14,8 @@ import (
 	"github.com/cosmos/cosmos-sdk/types/module"
 	sinktypes "pkg.akt.dev/go/node/sink/v1"
 
-	apptypes "pkg.akt.dev/node/v2/app/types"
-	utypes "pkg.akt.dev/node/v2/upgrades/types"
+	apptypes "pkg.akt.dev/node/v3/app/types"
+	utypes "pkg.akt.dev/node/v3/upgrades/types"
 )
 
 const UpgradeName = "v2.2.0"

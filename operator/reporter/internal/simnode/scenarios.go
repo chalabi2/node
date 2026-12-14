@@ -18,8 +18,8 @@ import (
 
 	sinkv1 "pkg.akt.dev/go/node/sink/v1"
 
-	"pkg.akt.dev/node/v2/operator/reporter/sinkid"
-	aktsolana "pkg.akt.dev/node/v2/operator/reporter/solana"
+	"pkg.akt.dev/node/v3/operator/reporter/sinkid"
+	aktsolana "pkg.akt.dev/node/v3/operator/reporter/solana"
 )
 
 // The identities every named scenario shares, for configuring a reporter against it. None is a mainnet identity.

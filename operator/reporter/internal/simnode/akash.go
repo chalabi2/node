@@ -25,7 +25,7 @@ import (
 	sinkv1 "pkg.akt.dev/go/node/sink/v1"
 	"pkg.akt.dev/go/sdkutil"
 
-	"pkg.akt.dev/node/v2/operator/reporter/sinkid"
+	"pkg.akt.dev/node/v3/operator/reporter/sinkid"
 )
 
 // The chain's unordered-transaction limits (x/auth/ante/sigverify.go) and window alignment for AlignWindow.

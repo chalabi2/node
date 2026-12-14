@@ -30,7 +30,7 @@ import (
 	types "pkg.akt.dev/go/node/sink/v1"
 	"pkg.akt.dev/go/sdkutil"
 
-	epochskeeper "pkg.akt.dev/node/v2/x/epochs/keeper"
+	epochskeeper "pkg.akt.dev/node/v3/x/epochs/keeper"
 )
 
 type testEpochs struct {

@@ -33,9 +33,9 @@ import (
 
 	sinkv1 "pkg.akt.dev/go/node/sink/v1"
 
-	"pkg.akt.dev/node/v2/operator/reporter/internal/clock"
-	"pkg.akt.dev/node/v2/operator/reporter/internal/simnode"
-	"pkg.akt.dev/node/v2/operator/reporter/sinkid"
+	"pkg.akt.dev/node/v3/operator/reporter/internal/clock"
+	"pkg.akt.dev/node/v3/operator/reporter/internal/simnode"
+	"pkg.akt.dev/node/v3/operator/reporter/sinkid"
 )
 
 // start is a whole second, so the freshness bounds are exact.

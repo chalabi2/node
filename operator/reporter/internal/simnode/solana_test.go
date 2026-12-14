@@ -19,10 +19,10 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"pkg.akt.dev/node/v2/operator/reporter/internal/clock"
-	"pkg.akt.dev/node/v2/operator/reporter/internal/simnode"
-	"pkg.akt.dev/node/v2/operator/reporter/sinkid"
-	aktsolana "pkg.akt.dev/node/v2/operator/reporter/solana"
+	"pkg.akt.dev/node/v3/operator/reporter/internal/clock"
+	"pkg.akt.dev/node/v3/operator/reporter/internal/simnode"
+	"pkg.akt.dev/node/v3/operator/reporter/sinkid"
+	aktsolana "pkg.akt.dev/node/v3/operator/reporter/solana"
 )
 
 const (

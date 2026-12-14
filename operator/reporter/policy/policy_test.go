@@ -14,8 +14,8 @@ import (
 
 	sinkv1 "pkg.akt.dev/go/node/sink/v1"
 
-	"pkg.akt.dev/node/v2/operator/reporter/policy"
-	"pkg.akt.dev/node/v2/operator/reporter/sinkid"
+	"pkg.akt.dev/node/v3/operator/reporter/policy"
+	"pkg.akt.dev/node/v3/operator/reporter/sinkid"
 )
 
 const (

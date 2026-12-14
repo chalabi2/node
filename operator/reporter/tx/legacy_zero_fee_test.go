@@ -12,8 +12,8 @@ import (
 	"github.com/gagliardetto/solana-go"
 	"github.com/stretchr/testify/require"
 
-	"pkg.akt.dev/node/v2/operator/reporter/config"
-	aktsolana "pkg.akt.dev/node/v2/operator/reporter/solana"
+	"pkg.akt.dev/node/v3/operator/reporter/config"
+	aktsolana "pkg.akt.dev/node/v3/operator/reporter/solana"
 )
 
 // This is offline signing with a disposable test signer, not native simulation or admission.

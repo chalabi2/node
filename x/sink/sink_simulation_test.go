@@ -34,10 +34,10 @@ import (
 	types "pkg.akt.dev/go/node/sink/v1"
 	"pkg.akt.dev/go/sdkutil"
 
-	"pkg.akt.dev/node/v2/app"
-	"pkg.akt.dev/node/v2/x/sink"
-	sinkkeeper "pkg.akt.dev/node/v2/x/sink/keeper"
-	sinksims "pkg.akt.dev/node/v2/x/sink/simulation"
+	"pkg.akt.dev/node/v3/app"
+	"pkg.akt.dev/node/v3/x/sink"
+	sinkkeeper "pkg.akt.dev/node/v3/x/sink/keeper"
+	sinksims "pkg.akt.dev/node/v3/x/sink/simulation"
 )
 
 const simulationChainID = "akash-sim"

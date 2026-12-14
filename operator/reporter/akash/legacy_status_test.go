@@ -15,7 +15,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"pkg.akt.dev/node/v2/operator/reporter/internal/simnode"
+	"pkg.akt.dev/node/v3/operator/reporter/internal/simnode"
 )
 
 type statusRoundTripper func(*http.Request) (*http.Response, error)

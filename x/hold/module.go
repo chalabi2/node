@@ -18,9 +18,9 @@ import (
 
 	types "pkg.akt.dev/go/node/hold/v1"
 
-	"pkg.akt.dev/node/v2/x/hold/handler"
-	"pkg.akt.dev/node/v2/x/hold/keeper"
-	"pkg.akt.dev/node/v2/x/hold/simulation"
+	"pkg.akt.dev/node/v3/x/hold/handler"
+	"pkg.akt.dev/node/v3/x/hold/keeper"
+	"pkg.akt.dev/node/v3/x/hold/simulation"
 )
 
 var (

@@ -16,7 +16,7 @@ import (
 	lru "github.com/hashicorp/golang-lru/v2"
 	"golang.org/x/sync/semaphore"
 
-	"pkg.akt.dev/node/v2/operator/reporter/metrics"
+	"pkg.akt.dev/node/v3/operator/reporter/metrics"
 )
 
 const (

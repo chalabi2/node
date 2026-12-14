@@ -20,11 +20,11 @@ import (
 
 	sinktypes "pkg.akt.dev/go/node/sink/v1"
 
-	"pkg.akt.dev/node/v2/operator/reporter/akash"
-	"pkg.akt.dev/node/v2/operator/reporter/events"
-	"pkg.akt.dev/node/v2/operator/reporter/policy"
-	"pkg.akt.dev/node/v2/operator/reporter/sinkid"
-	reportertx "pkg.akt.dev/node/v2/operator/reporter/tx"
+	"pkg.akt.dev/node/v3/operator/reporter/akash"
+	"pkg.akt.dev/node/v3/operator/reporter/events"
+	"pkg.akt.dev/node/v3/operator/reporter/policy"
+	"pkg.akt.dev/node/v3/operator/reporter/sinkid"
+	reportertx "pkg.akt.dev/node/v3/operator/reporter/tx"
 )
 
 // nativeReporterChain uses the real SDK service and BaseApp. It supplies no RPC server or consensus network.

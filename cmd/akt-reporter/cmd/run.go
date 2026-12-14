@@ -18,15 +18,15 @@ import (
 	sinkv1 "pkg.akt.dev/go/node/sink/v1"
 	"pkg.akt.dev/go/sdkutil"
 
-	"pkg.akt.dev/node/v2/operator/reporter/akash"
-	"pkg.akt.dev/node/v2/operator/reporter/config"
-	"pkg.akt.dev/node/v2/operator/reporter/events"
-	"pkg.akt.dev/node/v2/operator/reporter/metrics"
-	"pkg.akt.dev/node/v2/operator/reporter/observe"
-	"pkg.akt.dev/node/v2/operator/reporter/scan"
-	"pkg.akt.dev/node/v2/operator/reporter/signer"
-	aktsolana "pkg.akt.dev/node/v2/operator/reporter/solana"
-	"pkg.akt.dev/node/v2/operator/reporter/tx"
+	"pkg.akt.dev/node/v3/operator/reporter/akash"
+	"pkg.akt.dev/node/v3/operator/reporter/config"
+	"pkg.akt.dev/node/v3/operator/reporter/events"
+	"pkg.akt.dev/node/v3/operator/reporter/metrics"
+	"pkg.akt.dev/node/v3/operator/reporter/observe"
+	"pkg.akt.dev/node/v3/operator/reporter/scan"
+	"pkg.akt.dev/node/v3/operator/reporter/signer"
+	aktsolana "pkg.akt.dev/node/v3/operator/reporter/solana"
+	"pkg.akt.dev/node/v3/operator/reporter/tx"
 )
 
 const (

@@ -14,8 +14,8 @@ import (
 	sdk "github.com/cosmos/cosmos-sdk/types"
 	"github.com/stretchr/testify/require"
 
-	"pkg.akt.dev/node/v2/cmd/akt-reporter/cmd"
-	"pkg.akt.dev/node/v2/operator/reporter/config"
+	"pkg.akt.dev/node/v3/cmd/akt-reporter/cmd"
+	"pkg.akt.dev/node/v3/operator/reporter/config"
 )
 
 func rawCLIHome(t *testing.T) string {

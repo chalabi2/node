@@ -15,8 +15,8 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"pkg.akt.dev/node/v2/cmd/akt-reporter/cmd"
-	"pkg.akt.dev/node/v2/operator/reporter/internal/simnode"
+	"pkg.akt.dev/node/v3/cmd/akt-reporter/cmd"
+	"pkg.akt.dev/node/v3/operator/reporter/internal/simnode"
 )
 
 // syncBuffer is a bytes.Buffer safe to read while the CLI writes it.

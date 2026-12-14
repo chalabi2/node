@@ -20,11 +20,11 @@ import (
 	htypes "pkg.akt.dev/go/node/hold/v1"
 	"pkg.akt.dev/go/sdkutil"
 
-	"pkg.akt.dev/node/v2/app"
-	"pkg.akt.dev/node/v2/testutil/state"
-	upgrade "pkg.akt.dev/node/v2/upgrades/software/v2.3.0"
-	utypes "pkg.akt.dev/node/v2/upgrades/types"
-	holdkeeper "pkg.akt.dev/node/v2/x/hold/keeper"
+	"pkg.akt.dev/node/v3/app"
+	"pkg.akt.dev/node/v3/testutil/state"
+	upgrade "pkg.akt.dev/node/v3/upgrades/software/v2.3.0"
+	utypes "pkg.akt.dev/node/v3/upgrades/types"
+	holdkeeper "pkg.akt.dev/node/v3/x/hold/keeper"
 )
 
 var akashCodec = addresscodec.NewBech32Codec(sdkutil.Bech32PrefixAccAddr)

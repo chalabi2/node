@@ -25,10 +25,10 @@ import (
 	deposit "pkg.akt.dev/go/node/types/deposit/v1"
 	"pkg.akt.dev/go/sdkutil"
 
-	"pkg.akt.dev/node/v2/app"
-	"pkg.akt.dev/node/v2/testutil/state"
-	bmehandler "pkg.akt.dev/node/v2/x/bme/handler"
-	holdkeeper "pkg.akt.dev/node/v2/x/hold/keeper"
+	"pkg.akt.dev/node/v3/app"
+	"pkg.akt.dev/node/v3/testutil/state"
+	bmehandler "pkg.akt.dev/node/v3/x/bme/handler"
+	holdkeeper "pkg.akt.dev/node/v3/x/hold/keeper"
 )
 
 var (

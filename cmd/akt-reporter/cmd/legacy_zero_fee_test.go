@@ -13,7 +13,7 @@ import (
 	"github.com/spf13/cobra"
 	"github.com/stretchr/testify/require"
 
-	"pkg.akt.dev/node/v2/operator/reporter/config"
+	"pkg.akt.dev/node/v3/operator/reporter/config"
 )
 
 func zeroFeeCLIFile(t *testing.T, endpoint string, age, timeout int, command string) string {
