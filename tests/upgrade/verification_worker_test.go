@@ -9,7 +9,7 @@ import (
 	sdkclient "github.com/cosmos/cosmos-sdk/client"
 	sdk "github.com/cosmos/cosmos-sdk/types"
 	authtypes "github.com/cosmos/cosmos-sdk/x/auth/types"
-	t "github.com/stretchr/testify/require"
+	"github.com/stretchr/testify/require"
 
 	cflags "pkg.akt.dev/go/cli/flags"
 	arpcclient "pkg.akt.dev/go/node/client"
