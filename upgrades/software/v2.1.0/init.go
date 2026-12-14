@@ -7,7 +7,7 @@ import (
 	mv1 "pkg.akt.dev/go/node/market/v1"
 	otypes "pkg.akt.dev/go/node/oracle/v2"
 
-	utypes "pkg.akt.dev/node/v2/upgrades/types"
+	utypes "pkg.akt.dev/node/v3/upgrades/types"
 )
 
 func init() {

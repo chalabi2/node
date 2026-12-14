@@ -9,8 +9,8 @@ import (
 	wasmvmtypes "github.com/CosmWasm/wasmvm/v3/types"
 	"github.com/stretchr/testify/require"
 
-	akash "pkg.akt.dev/node/v2/app"
-	v220 "pkg.akt.dev/node/v2/upgrades/software/v2.2.0"
+	akash "pkg.akt.dev/node/v3/app"
+	v220 "pkg.akt.dev/node/v3/upgrades/software/v2.2.0"
 )
 
 // storePythVaa runs libwasmvm static validation + compilation for the contract stored by

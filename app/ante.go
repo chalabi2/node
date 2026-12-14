@@ -7,8 +7,8 @@ import (
 	"github.com/cosmos/cosmos-sdk/x/auth/ante"
 	govkeeper "github.com/cosmos/cosmos-sdk/x/gov/keeper"
 
-	holdkeeper "pkg.akt.dev/node/v2/x/hold/keeper"
-	sinkkeeper "pkg.akt.dev/node/v2/x/sink/keeper"
+	holdkeeper "pkg.akt.dev/node/v3/x/hold/keeper"
+	sinkkeeper "pkg.akt.dev/node/v3/x/sink/keeper"
 )
 
 // HandlerOptions extends the SDK's AnteHandler options

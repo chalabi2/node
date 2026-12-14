@@ -19,12 +19,12 @@ import (
 	"github.com/gagliardetto/solana-go"
 	"github.com/stretchr/testify/require"
 
-	"pkg.akt.dev/node/v2/operator/reporter/akash"
-	"pkg.akt.dev/node/v2/operator/reporter/events"
-	"pkg.akt.dev/node/v2/operator/reporter/internal/simnode"
-	"pkg.akt.dev/node/v2/operator/reporter/observe"
-	"pkg.akt.dev/node/v2/operator/reporter/scan"
-	aktsolana "pkg.akt.dev/node/v2/operator/reporter/solana"
+	"pkg.akt.dev/node/v3/operator/reporter/akash"
+	"pkg.akt.dev/node/v3/operator/reporter/events"
+	"pkg.akt.dev/node/v3/operator/reporter/internal/simnode"
+	"pkg.akt.dev/node/v3/operator/reporter/observe"
+	"pkg.akt.dev/node/v3/operator/reporter/scan"
+	aktsolana "pkg.akt.dev/node/v3/operator/reporter/solana"
 )
 
 // goldenDir holds the events the TS reporter wrote for each simnode scenario (contracts/solana/reporter/goldens.ts).

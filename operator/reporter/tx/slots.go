@@ -7,8 +7,8 @@ import (
 	"encoding/binary"
 	"time"
 
-	"pkg.akt.dev/node/v2/operator/reporter/policy"
-	"pkg.akt.dev/node/v2/operator/reporter/sinkid"
+	"pkg.akt.dev/node/v3/operator/reporter/policy"
+	"pkg.akt.dev/node/v3/operator/reporter/sinkid"
 )
 
 // Nonce scheme v1 slot counts. These are protocol values, not configuration.

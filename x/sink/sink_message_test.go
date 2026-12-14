@@ -20,8 +20,8 @@ import (
 	types "pkg.akt.dev/go/node/sink/v1"
 	"pkg.akt.dev/go/sdkutil"
 
-	sinkhandler "pkg.akt.dev/node/v2/x/sink/handler"
-	sinkkeeper "pkg.akt.dev/node/v2/x/sink/keeper"
+	sinkhandler "pkg.akt.dev/node/v3/x/sink/handler"
+	sinkkeeper "pkg.akt.dev/node/v3/x/sink/keeper"
 )
 
 func TestSinkContractBankDepositRejected(t *testing.T) {

@@ -13,7 +13,7 @@ import (
 
 	sinkv1 "pkg.akt.dev/go/node/sink/v1"
 
-	"pkg.akt.dev/node/v2/operator/reporter/sinkid"
+	"pkg.akt.dev/node/v3/operator/reporter/sinkid"
 )
 
 const errCanonical = "ID must be canonical owner/positive-int64-height/positive-uint64-sequence"

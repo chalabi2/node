@@ -22,7 +22,7 @@ import (
 	emodule "pkg.akt.dev/go/node/escrow/module"
 	"pkg.akt.dev/go/sdkutil"
 
-	bmeimports "pkg.akt.dev/node/v2/x/bme/imports"
+	bmeimports "pkg.akt.dev/node/v3/x/bme/imports"
 )
 
 // fakeAccounts returns the accounts set stores and counts its lookups. Each

@@ -19,10 +19,10 @@ import (
 
 	sinkv1 "pkg.akt.dev/go/node/sink/v1"
 
-	"pkg.akt.dev/node/v2/operator/reporter/akash"
-	"pkg.akt.dev/node/v2/operator/reporter/metrics"
-	"pkg.akt.dev/node/v2/operator/reporter/policy"
-	reportertx "pkg.akt.dev/node/v2/operator/reporter/tx"
+	"pkg.akt.dev/node/v3/operator/reporter/akash"
+	"pkg.akt.dev/node/v3/operator/reporter/metrics"
+	"pkg.akt.dev/node/v3/operator/reporter/policy"
+	reportertx "pkg.akt.dev/node/v3/operator/reporter/tx"
 )
 
 func TestLegacyHTTPStatusPruneMetricsAndPrivacy(t *testing.T) {

@@ -10,7 +10,7 @@ import (
 
 	"google.golang.org/grpc"
 
-	"pkg.akt.dev/node/v2/operator/reporter/internal/clock"
+	"pkg.akt.dev/node/v3/operator/reporter/internal/clock"
 )
 
 const readHeaderTimeout = 10 * time.Second

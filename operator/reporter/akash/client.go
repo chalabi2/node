@@ -42,9 +42,9 @@ import (
 	sinkv1 "pkg.akt.dev/go/node/sink/v1"
 	"pkg.akt.dev/go/sdkutil"
 
-	"pkg.akt.dev/node/v2/operator/reporter/internal/clock"
-	"pkg.akt.dev/node/v2/operator/reporter/metrics"
-	"pkg.akt.dev/node/v2/operator/reporter/sinkid"
+	"pkg.akt.dev/node/v3/operator/reporter/internal/clock"
+	"pkg.akt.dev/node/v3/operator/reporter/metrics"
+	"pkg.akt.dev/node/v3/operator/reporter/sinkid"
 )
 
 const (

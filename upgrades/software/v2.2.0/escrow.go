@@ -10,8 +10,8 @@ import (
 	etypes "pkg.akt.dev/go/node/escrow/types/v1"
 	mv1 "pkg.akt.dev/go/node/market/v1"
 
-	ekeeper "pkg.akt.dev/node/v2/x/escrow/keeper"
-	mkeeper "pkg.akt.dev/node/v2/x/market/keeper"
+	ekeeper "pkg.akt.dev/node/v3/x/escrow/keeper"
+	mkeeper "pkg.akt.dev/node/v3/x/market/keeper"
 )
 
 // EscrowRepairResult reports containment, not reimbursement. Missing leases do

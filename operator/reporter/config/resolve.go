@@ -17,7 +17,7 @@ import (
 	"github.com/cosmos/cosmos-sdk/types/bech32"
 	"github.com/gagliardetto/solana-go"
 
-	aktsolana "pkg.akt.dev/node/v2/operator/reporter/solana"
+	aktsolana "pkg.akt.dev/node/v3/operator/reporter/solana"
 )
 
 const (

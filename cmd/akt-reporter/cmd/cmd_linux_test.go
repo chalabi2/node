@@ -12,7 +12,7 @@ import (
 	"github.com/stretchr/testify/require"
 	"golang.org/x/sys/unix"
 
-	"pkg.akt.dev/node/v2/operator/reporter/config"
+	"pkg.akt.dev/node/v3/operator/reporter/config"
 )
 
 // Linux keeps POSIX ACLs in these extended attributes, as version 2 followed by a tag, permissions and ID per entry,

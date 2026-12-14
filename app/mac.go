@@ -11,8 +11,8 @@ import (
 	htypes "pkg.akt.dev/go/node/hold/v1"
 
 	sinktypes "pkg.akt.dev/go/node/sink/v1"
-	bmemodule "pkg.akt.dev/node/v2/x/bme"
-	"pkg.akt.dev/node/v2/x/verification"
+	bmemodule "pkg.akt.dev/node/v3/x/bme"
+	"pkg.akt.dev/node/v3/x/verification"
 )
 
 func ModuleAccountPerms() map[string][]string {

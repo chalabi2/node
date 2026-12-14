@@ -19,7 +19,7 @@ import (
 
 	types "pkg.akt.dev/go/node/sink/v1"
 
-	"pkg.akt.dev/node/v2/util/query"
+	"pkg.akt.dev/node/v3/util/query"
 )
 
 // remapOwners replaces the owners of populatedGenesis with addresses of the given length.
