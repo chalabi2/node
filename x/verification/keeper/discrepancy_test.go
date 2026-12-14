@@ -262,15 +262,41 @@ func TestResolveDiscrepancySettlesAttestationsAndAuditorBonds(t *testing.T) {
 	})
 
 	require.Equal(t, []bankTransfer{
-		{to: auditorA, module: moduletypes.ModuleName, amt: sdk.NewCoins(params.MinFeeL1)},
-		{to: auditorA, module: moduletypes.ModuleName, amt: sdk.NewCoins(params.AttestationDeposit)},
-		{to: provider, module: moduletypes.ModuleName, amt: sdk.NewCoins(params.ProviderAuditDeposit)},
-		{to: provider, module: moduletypes.ModuleName, amt: sdk.NewCoins(params.MinFeeL3)},
-		{to: provider, module: moduletypes.ModuleName, amt: sdk.NewCoins(params.ProviderAuditDeposit)},
+		{
+			to:     auditorA,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(params.MinFeeL1),
+		},
+		{
+			to:     auditorA,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(params.AttestationDeposit),
+		},
+		{
+			to:     provider,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(params.ProviderAuditDeposit),
+		},
+		{
+			to:     provider,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(params.MinFeeL3),
+		},
+		{
+			to:     provider,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(params.ProviderAuditDeposit),
+		},
 	}, bank.moduleToAccount)
 	require.Equal(t, []bankTransfer{
-		{from: authtypes.NewModuleAddress(moduletypes.ModuleName), amt: sdk.NewCoins(params.AttestationDeposit)},
-		{from: authtypes.NewModuleAddress(moduletypes.ModuleName), amt: sdk.NewCoins(params.BondL4)},
+		{
+			from: authtypes.NewModuleAddress(moduletypes.ModuleName),
+			amt:  sdk.NewCoins(params.AttestationDeposit),
+		},
+		{
+			from: authtypes.NewModuleAddress(moduletypes.ModuleName),
+			amt:  sdk.NewCoins(params.BondL4),
+		},
 	}, bank.communityPool)
 }
 
@@ -350,8 +376,14 @@ func TestResolveMultiAuditorDiscrepanciesSettlesSharedAttestationOnce(t *testing
 	require.Len(t, bank.moduleToAccount, 8)
 	require.Len(t, bank.communityPool, 2)
 	require.Equal(t, []bankTransfer{
-		{from: authtypes.NewModuleAddress(moduletypes.ModuleName), amt: sdk.NewCoins(params.AttestationDeposit)},
-		{from: authtypes.NewModuleAddress(moduletypes.ModuleName), amt: sdk.NewCoins(params.BondL4)},
+		{
+			from: authtypes.NewModuleAddress(moduletypes.ModuleName),
+			amt:  sdk.NewCoins(params.AttestationDeposit),
+		},
+		{
+			from: authtypes.NewModuleAddress(moduletypes.ModuleName),
+			amt:  sdk.NewCoins(params.BondL4),
+		},
 	}, bank.communityPool)
 }
 
@@ -407,14 +439,36 @@ func TestResolveDiscrepancySlashesProviderDepositsOnProviderFault(t *testing.T) 
 	require.Equal(t, vtypes.FaultAttributionProviderFault, escrowB.FaultAttribution)
 
 	require.Equal(t, []bankTransfer{
-		{to: auditorA, module: moduletypes.ModuleName, amt: sdk.NewCoins(params.MinFeeL1)},
-		{to: auditorA, module: moduletypes.ModuleName, amt: sdk.NewCoins(params.AttestationDeposit)},
-		{to: auditorB, module: moduletypes.ModuleName, amt: sdk.NewCoins(params.MinFeeL3)},
-		{to: auditorB, module: moduletypes.ModuleName, amt: sdk.NewCoins(params.AttestationDeposit)},
+		{
+			to:     auditorA,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(params.MinFeeL1),
+		},
+		{
+			to:     auditorA,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(params.AttestationDeposit),
+		},
+		{
+			to:     auditorB,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(params.MinFeeL3),
+		},
+		{
+			to:     auditorB,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(params.AttestationDeposit),
+		},
 	}, bank.moduleToAccount)
 	require.Equal(t, []bankTransfer{
-		{from: authtypes.NewModuleAddress(moduletypes.ModuleName), amt: sdk.NewCoins(params.ProviderAuditDeposit)},
-		{from: authtypes.NewModuleAddress(moduletypes.ModuleName), amt: sdk.NewCoins(params.ProviderAuditDeposit)},
+		{
+			from: authtypes.NewModuleAddress(moduletypes.ModuleName),
+			amt:  sdk.NewCoins(params.ProviderAuditDeposit),
+		},
+		{
+			from: authtypes.NewModuleAddress(moduletypes.ModuleName),
+			amt:  sdk.NewCoins(params.ProviderAuditDeposit),
+		},
 	}, bank.communityPool)
 }
 
@@ -491,14 +545,36 @@ func TestEndBlockerTimesOutPendingDiscrepancy(t *testing.T) {
 	})
 
 	require.Equal(t, []bankTransfer{
-		{to: provider, module: moduletypes.ModuleName, amt: sdk.NewCoins(params.MinFeeL1)},
-		{to: provider, module: moduletypes.ModuleName, amt: sdk.NewCoins(params.ProviderAuditDeposit)},
-		{to: provider, module: moduletypes.ModuleName, amt: sdk.NewCoins(params.MinFeeL3)},
-		{to: provider, module: moduletypes.ModuleName, amt: sdk.NewCoins(params.ProviderAuditDeposit)},
+		{
+			to:     provider,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(params.MinFeeL1),
+		},
+		{
+			to:     provider,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(params.ProviderAuditDeposit),
+		},
+		{
+			to:     provider,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(params.MinFeeL3),
+		},
+		{
+			to:     provider,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(params.ProviderAuditDeposit),
+		},
 	}, bank.moduleToAccount)
 	require.Equal(t, []bankTransfer{
-		{from: authtypes.NewModuleAddress(moduletypes.ModuleName), amt: sdk.NewCoins(params.AttestationDeposit)},
-		{from: authtypes.NewModuleAddress(moduletypes.ModuleName), amt: sdk.NewCoins(params.AttestationDeposit)},
+		{
+			from: authtypes.NewModuleAddress(moduletypes.ModuleName),
+			amt:  sdk.NewCoins(params.AttestationDeposit),
+		},
+		{
+			from: authtypes.NewModuleAddress(moduletypes.ModuleName),
+			amt:  sdk.NewCoins(params.AttestationDeposit),
+		},
 	}, bank.communityPool)
 }
 

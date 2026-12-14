@@ -63,9 +63,21 @@ func TestEndBlockerExpiresAttestation(t *testing.T) {
 	})
 	require.Equal(t, []vtypes.AttestationRecord{got}, byAuditor)
 	require.Equal(t, []bankTransfer{
-		{to: auditor, module: moduletypes.ModuleName, amt: sdk.NewCoins(record.Fee)},
-		{to: auditor, module: moduletypes.ModuleName, amt: sdk.NewCoins(record.Deposit)},
-		{to: provider, module: moduletypes.ModuleName, amt: sdk.NewCoins(params.ProviderAuditDeposit)},
+		{
+			to:     auditor,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(record.Fee),
+		},
+		{
+			to:     auditor,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(record.Deposit),
+		},
+		{
+			to:     provider,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(params.ProviderAuditDeposit),
+		},
 	}, bank.moduleToAccount)
 }
 
@@ -114,7 +126,11 @@ func TestEndBlockerLapsesAuditorAtRenewalDeadline(t *testing.T) {
 	ctx = ctx.WithBlockTime(*got.BondUnbondingCompletionTime)
 	require.NoError(t, k.EndBlocker(ctx))
 	require.Equal(t, []bankTransfer{
-		{to: auditor, module: moduletypes.ModuleName, amt: sdk.NewCoins(record.BondAmount)},
+		{
+			to:     auditor,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(record.BondAmount),
+		},
 	}, bank.moduleToAccount)
 }
 
@@ -168,7 +184,11 @@ func TestEndBlockerCompletesAuditorBondUnbonding(t *testing.T) {
 	require.Equal(t, vtypes.BondStatusNotBonded, got.BondStatus)
 	require.Nil(t, got.BondUnbondingCompletionTime)
 	require.Equal(t, []bankTransfer{
-		{to: auditor, module: moduletypes.ModuleName, amt: sdk.NewCoins(record.BondAmount)},
+		{
+			to:     auditor,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(record.BondAmount),
+		},
 	}, bank.moduleToAccount)
 }
 
@@ -194,7 +214,11 @@ func TestEndBlockerCapsProviderBondUnbondingEntries(t *testing.T) {
 	require.Len(t, bond.UnbondingEntries, 1)
 	require.Equal(t, second, bond.UnbondingEntries[0].Amount)
 	require.Equal(t, []bankTransfer{
-		{to: provider, module: moduletypes.ModuleName, amt: sdk.NewCoins(first)},
+		{
+			to:     provider,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(first),
+		},
 	}, bank.moduleToAccount)
 	testutil.EnsureEvent(t, ctx.EventManager().Events().ToABCIEvents(), &vtypes.EventProviderBondWithdrawalCompleted{
 		Provider: provider.String(),
@@ -206,8 +230,16 @@ func TestEndBlockerCapsProviderBondUnbondingEntries(t *testing.T) {
 	require.True(t, found)
 	require.Empty(t, bond.UnbondingEntries)
 	require.Equal(t, []bankTransfer{
-		{to: provider, module: moduletypes.ModuleName, amt: sdk.NewCoins(first)},
-		{to: provider, module: moduletypes.ModuleName, amt: sdk.NewCoins(second)},
+		{
+			to:     provider,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(first),
+		},
+		{
+			to:     provider,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(second),
+		},
 	}, bank.moduleToAccount)
 }
 
@@ -284,8 +316,16 @@ func TestEndBlockerExpiresAuditEscrowAndHonorsCap(t *testing.T) {
 	require.True(t, found)
 	require.Equal(t, vtypes.AuditEscrowStatusOpen, got2.Status)
 	require.Equal(t, []bankTransfer{
-		{to: provider1, module: moduletypes.ModuleName, amt: sdk.NewCoins(params.MinFeeL1)},
-		{to: provider1, module: moduletypes.ModuleName, amt: sdk.NewCoins(params.ProviderAuditDeposit)},
+		{
+			to:     provider1,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(params.MinFeeL1),
+		},
+		{
+			to:     provider1,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(params.ProviderAuditDeposit),
+		},
 	}, bank.moduleToAccount)
 
 	require.NoError(t, k.EndBlocker(ctx))

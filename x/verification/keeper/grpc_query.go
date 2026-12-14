@@ -65,7 +65,10 @@ func (k Querier) Auditors(c context.Context, req *vtypes.QueryAuditorsRequest) (
 		return nil, status.Error(codes.Internal, err.Error())
 	}
 
-	return &vtypes.QueryAuditorsResponse{Auditors: records, Pagination: pageRes}, nil
+	return &vtypes.QueryAuditorsResponse{
+		Auditors:   records,
+		Pagination: pageRes,
+	}, nil
 }
 
 func (k Querier) Attestation(c context.Context, req *vtypes.QueryAttestationRequest) (*vtypes.QueryAttestationResponse, error) {
@@ -117,7 +120,10 @@ func (k Querier) ProviderAttestations(c context.Context, req *vtypes.QueryProvid
 		return nil, status.Error(codes.Internal, err.Error())
 	}
 
-	return &vtypes.QueryProviderAttestationsResponse{Attestations: records, Pagination: pageRes}, nil
+	return &vtypes.QueryProviderAttestationsResponse{
+		Attestations: records,
+		Pagination:   pageRes,
+	}, nil
 }
 
 func (k Querier) AuditorAttestations(c context.Context, req *vtypes.QueryAuditorAttestationsRequest) (*vtypes.QueryAuditorAttestationsResponse, error) {
@@ -145,7 +151,10 @@ func (k Querier) AuditorAttestations(c context.Context, req *vtypes.QueryAuditor
 		return nil, status.Error(codes.Internal, err.Error())
 	}
 
-	return &vtypes.QueryAuditorAttestationsResponse{Attestations: records, Pagination: pageRes}, nil
+	return &vtypes.QueryAuditorAttestationsResponse{
+		Attestations: records,
+		Pagination:   pageRes,
+	}, nil
 }
 
 func (k Querier) Discrepancy(c context.Context, req *vtypes.QueryDiscrepancyRequest) (*vtypes.QueryDiscrepancyResponse, error) {
@@ -187,7 +196,10 @@ func (k Querier) Discrepancies(c context.Context, req *vtypes.QueryDiscrepancies
 		return nil, status.Error(codes.Internal, err.Error())
 	}
 
-	return &vtypes.QueryDiscrepanciesResponse{Discrepancies: records, Pagination: pageRes}, nil
+	return &vtypes.QueryDiscrepanciesResponse{
+		Discrepancies: records,
+		Pagination:    pageRes,
+	}, nil
 }
 
 func (k Querier) AuditEscrow(c context.Context, req *vtypes.QueryAuditEscrowRequest) (*vtypes.QueryAuditEscrowResponse, error) {
@@ -234,7 +246,10 @@ func (k Querier) ProviderAuditEscrows(c context.Context, req *vtypes.QueryProvid
 		return nil, status.Error(codes.Internal, err.Error())
 	}
 
-	return &vtypes.QueryProviderAuditEscrowsResponse{Escrows: records, Pagination: pageRes}, nil
+	return &vtypes.QueryProviderAuditEscrowsResponse{
+		Escrows:    records,
+		Pagination: pageRes,
+	}, nil
 }
 
 func (k Querier) ProviderVerificationGrace(c context.Context, req *vtypes.QueryProviderVerificationGraceRequest) (*vtypes.QueryProviderVerificationGraceResponse, error) {

@@ -161,7 +161,10 @@ func TestGRPCFilteredQueriesPaginateMatchingRecords(t *testing.T) {
 	require.NoError(t, k.SetAuditEscrow(ctx, openB))
 
 	client := queryClient(t, ctx, k)
-	page := &sdkquery.PageRequest{Limit: 1, CountTotal: true}
+	page := &sdkquery.PageRequest{
+		Limit:      1,
+		CountTotal: true,
+	}
 
 	auditors, err := client.Auditors(ctx, &vtypes.QueryAuditorsRequest{
 		StatusFilter: vtypes.AuditorStatusActive,

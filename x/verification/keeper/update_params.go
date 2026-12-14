@@ -45,28 +45,95 @@ func ValidateParams(params vtypes.Params) error {
 
 func validateParamCoins(params vtypes.Params) error {
 	coins := []coinParam{
-		{name: "bond_l1", coin: params.BondL1},
-		{name: "bond_l2", coin: params.BondL2},
-		{name: "bond_l3", coin: params.BondL3},
-		{name: "bond_l4", coin: params.BondL4},
-		{name: "min_fee_l1", coin: params.MinFeeL1},
-		{name: "min_fee_l2", coin: params.MinFeeL2},
-		{name: "min_fee_l3", coin: params.MinFeeL3},
-		{name: "min_fee_l4", coin: params.MinFeeL4},
-		{name: "bond_gpu_l2", coin: params.BondGpuL2},
-		{name: "bond_gpu_l3", coin: params.BondGpuL3},
-		{name: "bond_gpu_l4", coin: params.BondGpuL4},
-		{name: "bond_vcpu_l2", coin: params.BondVcpuL2},
-		{name: "bond_vcpu_l3", coin: params.BondVcpuL3},
-		{name: "bond_vcpu_l4", coin: params.BondVcpuL4},
-		{name: "bond_mem_gb_l2", coin: params.BondMemGbL2},
-		{name: "bond_mem_gb_l3", coin: params.BondMemGbL3},
-		{name: "bond_mem_gb_l4", coin: params.BondMemGbL4},
-		{name: "bond_storage_tb_l2", coin: params.BondStorageTbL2},
-		{name: "bond_storage_tb_l3", coin: params.BondStorageTbL3},
-		{name: "bond_storage_tb_l4", coin: params.BondStorageTbL4},
-		{name: "attestation_deposit", coin: params.AttestationDeposit},
-		{name: "provider_audit_deposit", coin: params.ProviderAuditDeposit, allowZero: true},
+		{
+			name: "bond_l1",
+			coin: params.BondL1,
+		},
+		{
+			name: "bond_l2",
+			coin: params.BondL2,
+		},
+		{
+			name: "bond_l3",
+			coin: params.BondL3,
+		},
+		{
+			name: "bond_l4",
+			coin: params.BondL4,
+		},
+		{
+			name: "min_fee_l1",
+			coin: params.MinFeeL1,
+		},
+		{
+			name: "min_fee_l2",
+			coin: params.MinFeeL2,
+		},
+		{
+			name: "min_fee_l3",
+			coin: params.MinFeeL3,
+		},
+		{
+			name: "min_fee_l4",
+			coin: params.MinFeeL4,
+		},
+		{
+			name: "bond_gpu_l2",
+			coin: params.BondGpuL2,
+		},
+		{
+			name: "bond_gpu_l3",
+			coin: params.BondGpuL3,
+		},
+		{
+			name: "bond_gpu_l4",
+			coin: params.BondGpuL4,
+		},
+		{
+			name: "bond_vcpu_l2",
+			coin: params.BondVcpuL2,
+		},
+		{
+			name: "bond_vcpu_l3",
+			coin: params.BondVcpuL3,
+		},
+		{
+			name: "bond_vcpu_l4",
+			coin: params.BondVcpuL4,
+		},
+		{
+			name: "bond_mem_gb_l2",
+			coin: params.BondMemGbL2,
+		},
+		{
+			name: "bond_mem_gb_l3",
+			coin: params.BondMemGbL3,
+		},
+		{
+			name: "bond_mem_gb_l4",
+			coin: params.BondMemGbL4,
+		},
+		{
+			name: "bond_storage_tb_l2",
+			coin: params.BondStorageTbL2,
+		},
+		{
+			name: "bond_storage_tb_l3",
+			coin: params.BondStorageTbL3,
+		},
+		{
+			name: "bond_storage_tb_l4",
+			coin: params.BondStorageTbL4,
+		},
+		{
+			name: "attestation_deposit",
+			coin: params.AttestationDeposit,
+		},
+		{
+			name:      "provider_audit_deposit",
+			coin:      params.ProviderAuditDeposit,
+			allowZero: true,
+		},
 	}
 
 	denomName := ""
@@ -101,34 +168,118 @@ func validatePositiveParamCoin(param coinParam) error {
 
 func validateParamDurations(params vtypes.Params) error {
 	durations := []durationParam{
-		{name: "ttl_l1", value: params.TtlL1},
-		{name: "ttl_l2", value: params.TtlL2},
-		{name: "ttl_l3", value: params.TtlL3},
-		{name: "ttl_l4", value: params.TtlL4},
-		{name: "auditor_unbonding_period", value: params.AuditorUnbondingPeriod},
-		{name: "renewal_period_l1", value: params.RenewalPeriodL1},
-		{name: "renewal_period_l2", value: params.RenewalPeriodL2},
-		{name: "renewal_period_l3", value: params.RenewalPeriodL3},
-		{name: "renewal_period_l4", value: params.RenewalPeriodL4},
-		{name: "snapshot_hash_interval", value: params.SnapshotHashInterval},
-		{name: "max_snapshot_age", value: params.MaxSnapshotAge},
-		{name: "provider_bond_unbonding_period", value: params.ProviderBondUnbondingPeriod},
-		{name: "min_age_l2", value: params.MinAgeL2},
-		{name: "min_age_l3", value: params.MinAgeL3},
-		{name: "min_age_l4", value: params.MinAgeL4},
-		{name: "clean_history_window_l3", value: params.CleanHistoryWindowL3},
-		{name: "clean_history_window_l4", value: params.CleanHistoryWindowL4},
-		{name: "min_l3_duration_for_l4", value: params.MinL3DurationForL4},
-		{name: "discrepancy_resolution_timeout", value: params.DiscrepancyResolutionTimeout},
-		{name: "discrepancy_grace_period", value: params.DiscrepancyGracePeriod},
-		{name: "contact_response_critical_l1", value: params.ContactResponseCriticalL1},
-		{name: "contact_response_critical_l2", value: params.ContactResponseCriticalL2},
-		{name: "contact_response_critical_l3", value: params.ContactResponseCriticalL3},
-		{name: "contact_response_critical_l4", value: params.ContactResponseCriticalL4},
-		{name: "contact_response_standard_l1", value: params.ContactResponseStandardL1},
-		{name: "contact_response_standard_l2", value: params.ContactResponseStandardL2},
-		{name: "contact_response_standard_l3", value: params.ContactResponseStandardL3},
-		{name: "contact_response_standard_l4", value: params.ContactResponseStandardL4},
+		{
+			name:  "ttl_l1",
+			value: params.TtlL1,
+		},
+		{
+			name:  "ttl_l2",
+			value: params.TtlL2,
+		},
+		{
+			name:  "ttl_l3",
+			value: params.TtlL3,
+		},
+		{
+			name:  "ttl_l4",
+			value: params.TtlL4,
+		},
+		{
+			name:  "auditor_unbonding_period",
+			value: params.AuditorUnbondingPeriod,
+		},
+		{
+			name:  "renewal_period_l1",
+			value: params.RenewalPeriodL1,
+		},
+		{
+			name:  "renewal_period_l2",
+			value: params.RenewalPeriodL2,
+		},
+		{
+			name:  "renewal_period_l3",
+			value: params.RenewalPeriodL3,
+		},
+		{
+			name:  "renewal_period_l4",
+			value: params.RenewalPeriodL4,
+		},
+		{
+			name:  "snapshot_hash_interval",
+			value: params.SnapshotHashInterval,
+		},
+		{
+			name:  "max_snapshot_age",
+			value: params.MaxSnapshotAge,
+		},
+		{
+			name:  "provider_bond_unbonding_period",
+			value: params.ProviderBondUnbondingPeriod,
+		},
+		{
+			name:  "min_age_l2",
+			value: params.MinAgeL2,
+		},
+		{
+			name:  "min_age_l3",
+			value: params.MinAgeL3,
+		},
+		{
+			name:  "min_age_l4",
+			value: params.MinAgeL4,
+		},
+		{
+			name:  "clean_history_window_l3",
+			value: params.CleanHistoryWindowL3,
+		},
+		{
+			name:  "clean_history_window_l4",
+			value: params.CleanHistoryWindowL4,
+		},
+		{
+			name:  "min_l3_duration_for_l4",
+			value: params.MinL3DurationForL4,
+		},
+		{
+			name:  "discrepancy_resolution_timeout",
+			value: params.DiscrepancyResolutionTimeout,
+		},
+		{
+			name:  "discrepancy_grace_period",
+			value: params.DiscrepancyGracePeriod,
+		},
+		{
+			name:  "contact_response_critical_l1",
+			value: params.ContactResponseCriticalL1,
+		},
+		{
+			name:  "contact_response_critical_l2",
+			value: params.ContactResponseCriticalL2,
+		},
+		{
+			name:  "contact_response_critical_l3",
+			value: params.ContactResponseCriticalL3,
+		},
+		{
+			name:  "contact_response_critical_l4",
+			value: params.ContactResponseCriticalL4,
+		},
+		{
+			name:  "contact_response_standard_l1",
+			value: params.ContactResponseStandardL1,
+		},
+		{
+			name:  "contact_response_standard_l2",
+			value: params.ContactResponseStandardL2,
+		},
+		{
+			name:  "contact_response_standard_l3",
+			value: params.ContactResponseStandardL3,
+		},
+		{
+			name:  "contact_response_standard_l4",
+			value: params.ContactResponseStandardL4,
+		},
 	}
 
 	for _, param := range durations {
@@ -158,12 +309,30 @@ func validateParamScalars(params vtypes.Params) error {
 		name  string
 		value uint32
 	}{
-		{name: "max_endblocker_attestation_expiries", value: params.MaxEndblockerAttestationExpiries},
-		{name: "max_endblocker_snapshot_suspensions", value: params.MaxEndblockerSnapshotSuspensions},
-		{name: "max_endblocker_unbonding_completions", value: params.MaxEndblockerUnbondingCompletions},
-		{name: "max_endblocker_discrepancy_timeouts", value: params.MaxEndblockerDiscrepancyTimeouts},
-		{name: "max_endblocker_audit_escrow_expiries", value: params.MaxEndblockerAuditEscrowExpiries},
-		{name: "max_endblocker_grace_expiries", value: params.MaxEndblockerGraceExpiries},
+		{
+			name:  "max_endblocker_attestation_expiries",
+			value: params.MaxEndblockerAttestationExpiries,
+		},
+		{
+			name:  "max_endblocker_snapshot_suspensions",
+			value: params.MaxEndblockerSnapshotSuspensions,
+		},
+		{
+			name:  "max_endblocker_unbonding_completions",
+			value: params.MaxEndblockerUnbondingCompletions,
+		},
+		{
+			name:  "max_endblocker_discrepancy_timeouts",
+			value: params.MaxEndblockerDiscrepancyTimeouts,
+		},
+		{
+			name:  "max_endblocker_audit_escrow_expiries",
+			value: params.MaxEndblockerAuditEscrowExpiries,
+		},
+		{
+			name:  "max_endblocker_grace_expiries",
+			value: params.MaxEndblockerGraceExpiries,
+		},
 	}
 	for _, cap := range endBlockerCaps {
 		if cap.value == 0 {
@@ -204,24 +373,60 @@ func validateParamRelationships(params vtypes.Params) error {
 
 	resourceBonds := [][3]coinParam{
 		{
-			{name: "bond_gpu_l2", coin: params.BondGpuL2},
-			{name: "bond_gpu_l3", coin: params.BondGpuL3},
-			{name: "bond_gpu_l4", coin: params.BondGpuL4},
+			{
+				name: "bond_gpu_l2",
+				coin: params.BondGpuL2,
+			},
+			{
+				name: "bond_gpu_l3",
+				coin: params.BondGpuL3,
+			},
+			{
+				name: "bond_gpu_l4",
+				coin: params.BondGpuL4,
+			},
 		},
 		{
-			{name: "bond_vcpu_l2", coin: params.BondVcpuL2},
-			{name: "bond_vcpu_l3", coin: params.BondVcpuL3},
-			{name: "bond_vcpu_l4", coin: params.BondVcpuL4},
+			{
+				name: "bond_vcpu_l2",
+				coin: params.BondVcpuL2,
+			},
+			{
+				name: "bond_vcpu_l3",
+				coin: params.BondVcpuL3,
+			},
+			{
+				name: "bond_vcpu_l4",
+				coin: params.BondVcpuL4,
+			},
 		},
 		{
-			{name: "bond_mem_gb_l2", coin: params.BondMemGbL2},
-			{name: "bond_mem_gb_l3", coin: params.BondMemGbL3},
-			{name: "bond_mem_gb_l4", coin: params.BondMemGbL4},
+			{
+				name: "bond_mem_gb_l2",
+				coin: params.BondMemGbL2,
+			},
+			{
+				name: "bond_mem_gb_l3",
+				coin: params.BondMemGbL3,
+			},
+			{
+				name: "bond_mem_gb_l4",
+				coin: params.BondMemGbL4,
+			},
 		},
 		{
-			{name: "bond_storage_tb_l2", coin: params.BondStorageTbL2},
-			{name: "bond_storage_tb_l3", coin: params.BondStorageTbL3},
-			{name: "bond_storage_tb_l4", coin: params.BondStorageTbL4},
+			{
+				name: "bond_storage_tb_l2",
+				coin: params.BondStorageTbL2,
+			},
+			{
+				name: "bond_storage_tb_l3",
+				coin: params.BondStorageTbL3,
+			},
+			{
+				name: "bond_storage_tb_l4",
+				coin: params.BondStorageTbL4,
+			},
 		},
 	}
 	for _, tiered := range resourceBonds {
@@ -235,104 +440,254 @@ func validateParamRelationships(params vtypes.Params) error {
 
 	relationships := [][2]durationParam{
 		{
-			{name: "ttl_l2", value: params.TtlL2},
-			{name: "ttl_l1", value: params.TtlL1},
+			{
+				name:  "ttl_l2",
+				value: params.TtlL2,
+			},
+			{
+				name:  "ttl_l1",
+				value: params.TtlL1,
+			},
 		},
 		{
-			{name: "ttl_l3", value: params.TtlL3},
-			{name: "ttl_l2", value: params.TtlL2},
+			{
+				name:  "ttl_l3",
+				value: params.TtlL3,
+			},
+			{
+				name:  "ttl_l2",
+				value: params.TtlL2,
+			},
 		},
 		{
-			{name: "ttl_l4", value: params.TtlL4},
-			{name: "ttl_l3", value: params.TtlL3},
+			{
+				name:  "ttl_l4",
+				value: params.TtlL4,
+			},
+			{
+				name:  "ttl_l3",
+				value: params.TtlL3,
+			},
 		},
 		{
-			{name: "ttl_l1", value: params.TtlL1},
-			{name: "renewal_period_l1", value: params.RenewalPeriodL1},
+			{
+				name:  "ttl_l1",
+				value: params.TtlL1,
+			},
+			{
+				name:  "renewal_period_l1",
+				value: params.RenewalPeriodL1,
+			},
 		},
 		{
-			{name: "ttl_l2", value: params.TtlL2},
-			{name: "renewal_period_l2", value: params.RenewalPeriodL2},
+			{
+				name:  "ttl_l2",
+				value: params.TtlL2,
+			},
+			{
+				name:  "renewal_period_l2",
+				value: params.RenewalPeriodL2,
+			},
 		},
 		{
-			{name: "ttl_l3", value: params.TtlL3},
-			{name: "renewal_period_l3", value: params.RenewalPeriodL3},
+			{
+				name:  "ttl_l3",
+				value: params.TtlL3,
+			},
+			{
+				name:  "renewal_period_l3",
+				value: params.RenewalPeriodL3,
+			},
 		},
 		{
-			{name: "ttl_l4", value: params.TtlL4},
-			{name: "renewal_period_l4", value: params.RenewalPeriodL4},
+			{
+				name:  "ttl_l4",
+				value: params.TtlL4,
+			},
+			{
+				name:  "renewal_period_l4",
+				value: params.RenewalPeriodL4,
+			},
 		},
 		{
-			{name: "renewal_period_l2", value: params.RenewalPeriodL2},
-			{name: "renewal_period_l1", value: params.RenewalPeriodL1},
+			{
+				name:  "renewal_period_l2",
+				value: params.RenewalPeriodL2,
+			},
+			{
+				name:  "renewal_period_l1",
+				value: params.RenewalPeriodL1,
+			},
 		},
 		{
-			{name: "renewal_period_l3", value: params.RenewalPeriodL3},
-			{name: "renewal_period_l2", value: params.RenewalPeriodL2},
+			{
+				name:  "renewal_period_l3",
+				value: params.RenewalPeriodL3,
+			},
+			{
+				name:  "renewal_period_l2",
+				value: params.RenewalPeriodL2,
+			},
 		},
 		{
-			{name: "renewal_period_l4", value: params.RenewalPeriodL4},
-			{name: "renewal_period_l3", value: params.RenewalPeriodL3},
+			{
+				name:  "renewal_period_l4",
+				value: params.RenewalPeriodL4,
+			},
+			{
+				name:  "renewal_period_l3",
+				value: params.RenewalPeriodL3,
+			},
 		},
 		{
-			{name: "max_snapshot_age", value: params.MaxSnapshotAge},
-			{name: "snapshot_hash_interval", value: params.SnapshotHashInterval},
+			{
+				name:  "max_snapshot_age",
+				value: params.MaxSnapshotAge,
+			},
+			{
+				name:  "snapshot_hash_interval",
+				value: params.SnapshotHashInterval,
+			},
 		},
 		{
-			{name: "min_age_l2", value: params.MinAgeL2},
-			{name: "min_age_l3", value: params.MinAgeL3},
+			{
+				name:  "min_age_l2",
+				value: params.MinAgeL2,
+			},
+			{
+				name:  "min_age_l3",
+				value: params.MinAgeL3,
+			},
 		},
 		{
-			{name: "min_age_l3", value: params.MinAgeL3},
-			{name: "min_age_l4", value: params.MinAgeL4},
+			{
+				name:  "min_age_l3",
+				value: params.MinAgeL3,
+			},
+			{
+				name:  "min_age_l4",
+				value: params.MinAgeL4,
+			},
 		},
 		{
-			{name: "clean_history_window_l3", value: params.CleanHistoryWindowL3},
-			{name: "clean_history_window_l4", value: params.CleanHistoryWindowL4},
+			{
+				name:  "clean_history_window_l3",
+				value: params.CleanHistoryWindowL3,
+			},
+			{
+				name:  "clean_history_window_l4",
+				value: params.CleanHistoryWindowL4,
+			},
 		},
 		{
-			{name: "discrepancy_grace_period", value: params.DiscrepancyGracePeriod},
-			{name: "discrepancy_resolution_timeout", value: params.DiscrepancyResolutionTimeout},
+			{
+				name:  "discrepancy_grace_period",
+				value: params.DiscrepancyGracePeriod,
+			},
+			{
+				name:  "discrepancy_resolution_timeout",
+				value: params.DiscrepancyResolutionTimeout,
+			},
 		},
 		{
-			{name: "contact_response_critical_l1", value: params.ContactResponseCriticalL1},
-			{name: "contact_response_standard_l1", value: params.ContactResponseStandardL1},
+			{
+				name:  "contact_response_critical_l1",
+				value: params.ContactResponseCriticalL1,
+			},
+			{
+				name:  "contact_response_standard_l1",
+				value: params.ContactResponseStandardL1,
+			},
 		},
 		{
-			{name: "contact_response_critical_l2", value: params.ContactResponseCriticalL2},
-			{name: "contact_response_standard_l2", value: params.ContactResponseStandardL2},
+			{
+				name:  "contact_response_critical_l2",
+				value: params.ContactResponseCriticalL2,
+			},
+			{
+				name:  "contact_response_standard_l2",
+				value: params.ContactResponseStandardL2,
+			},
 		},
 		{
-			{name: "contact_response_critical_l3", value: params.ContactResponseCriticalL3},
-			{name: "contact_response_standard_l3", value: params.ContactResponseStandardL3},
+			{
+				name:  "contact_response_critical_l3",
+				value: params.ContactResponseCriticalL3,
+			},
+			{
+				name:  "contact_response_standard_l3",
+				value: params.ContactResponseStandardL3,
+			},
 		},
 		{
-			{name: "contact_response_critical_l4", value: params.ContactResponseCriticalL4},
-			{name: "contact_response_standard_l4", value: params.ContactResponseStandardL4},
+			{
+				name:  "contact_response_critical_l4",
+				value: params.ContactResponseCriticalL4,
+			},
+			{
+				name:  "contact_response_standard_l4",
+				value: params.ContactResponseStandardL4,
+			},
 		},
 		{
-			{name: "contact_response_critical_l2", value: params.ContactResponseCriticalL2},
-			{name: "contact_response_critical_l1", value: params.ContactResponseCriticalL1},
+			{
+				name:  "contact_response_critical_l2",
+				value: params.ContactResponseCriticalL2,
+			},
+			{
+				name:  "contact_response_critical_l1",
+				value: params.ContactResponseCriticalL1,
+			},
 		},
 		{
-			{name: "contact_response_critical_l3", value: params.ContactResponseCriticalL3},
-			{name: "contact_response_critical_l2", value: params.ContactResponseCriticalL2},
+			{
+				name:  "contact_response_critical_l3",
+				value: params.ContactResponseCriticalL3,
+			},
+			{
+				name:  "contact_response_critical_l2",
+				value: params.ContactResponseCriticalL2,
+			},
 		},
 		{
-			{name: "contact_response_critical_l4", value: params.ContactResponseCriticalL4},
-			{name: "contact_response_critical_l3", value: params.ContactResponseCriticalL3},
+			{
+				name:  "contact_response_critical_l4",
+				value: params.ContactResponseCriticalL4,
+			},
+			{
+				name:  "contact_response_critical_l3",
+				value: params.ContactResponseCriticalL3,
+			},
 		},
 		{
-			{name: "contact_response_standard_l2", value: params.ContactResponseStandardL2},
-			{name: "contact_response_standard_l1", value: params.ContactResponseStandardL1},
+			{
+				name:  "contact_response_standard_l2",
+				value: params.ContactResponseStandardL2,
+			},
+			{
+				name:  "contact_response_standard_l1",
+				value: params.ContactResponseStandardL1,
+			},
 		},
 		{
-			{name: "contact_response_standard_l3", value: params.ContactResponseStandardL3},
-			{name: "contact_response_standard_l2", value: params.ContactResponseStandardL2},
+			{
+				name:  "contact_response_standard_l3",
+				value: params.ContactResponseStandardL3,
+			},
+			{
+				name:  "contact_response_standard_l2",
+				value: params.ContactResponseStandardL2,
+			},
 		},
 		{
-			{name: "contact_response_standard_l4", value: params.ContactResponseStandardL4},
-			{name: "contact_response_standard_l3", value: params.ContactResponseStandardL3},
+			{
+				name:  "contact_response_standard_l4",
+				value: params.ContactResponseStandardL4,
+			},
+			{
+				name:  "contact_response_standard_l3",
+				value: params.ContactResponseStandardL3,
+			},
 		},
 	}
 	for _, relationship := range relationships {

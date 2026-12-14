@@ -98,7 +98,10 @@ func TestInitGenesisPersistsVerificationModuleAccount(t *testing.T) {
 		name string
 		lazy sdk.ModuleAccountI
 	}{
-		{name: "lazy getter", lazy: authtypes.NewEmptyModuleAccount(moduletypes.ModuleName)},
+		{
+			name: "lazy getter",
+			lazy: authtypes.NewEmptyModuleAccount(moduletypes.ModuleName),
+		},
 		{name: "missing account"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
@@ -313,8 +316,14 @@ func TestInitGenesisRebuildsAuditorAndProviderUnbondingQueues(t *testing.T) {
 	require.True(t, found)
 	require.Empty(t, gotProvider.UnbondingEntries)
 	require.Equal(t, []genesisTransfer{
-		{address: auditor.String(), amount: auditorRecord.BondAmount},
-		{address: provider.String(), amount: providerAmount},
+		{
+			address: auditor.String(),
+			amount:  auditorRecord.BondAmount,
+		},
+		{
+			address: provider.String(),
+			amount:  providerAmount,
+		},
 	}, bank.moduleToAccount)
 }
 
@@ -408,9 +417,12 @@ func genesisProviderBond(provider sdk.AccAddress) vtypes.ProviderBondRecord {
 
 func genesisProviderSnapshot(provider sdk.AccAddress) vtypes.ProviderSnapshotRecord {
 	return vtypes.ProviderSnapshotRecord{
-		Provider:           provider.String(),
-		SnapshotHash:       genesisHash("snapshot"),
-		ResourceSummary:    vtypes.ResourceSummary{TotalGPUs: 1, TotalVCPUs: 2},
+		Provider:     provider.String(),
+		SnapshotHash: genesisHash("snapshot"),
+		ResourceSummary: vtypes.ResourceSummary{
+			TotalGPUs:  1,
+			TotalVCPUs: 2,
+		},
 		PostedAt:           genesisNow(),
 		SnapshotTimestamp:  genesisNow(),
 		ComplianceDeadline: genesisNow().Add(24 * time.Hour),

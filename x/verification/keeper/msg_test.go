@@ -367,7 +367,11 @@ func TestSubmitAttestationConsumesCoveredEscrowFee(t *testing.T) {
 	require.True(t, found)
 	require.Equal(t, params.MinFeeL2, gotAttestation.Fee)
 	require.Equal(t, []bankTransfer{
-		{to: provider, module: moduletypes.ModuleName, amt: sdk.NewCoins(sdk.NewInt64Coin(bondDenom, 1000))},
+		{
+			to:     provider,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(sdk.NewInt64Coin(bondDenom, 1000)),
+		},
 	}, bank.moduleToAccount)
 }
 
@@ -790,12 +794,28 @@ func TestSubmitAttestationSameAuditorReplacementDisposition(t *testing.T) {
 					FaultAttribution: vtypes.FaultAttributionNoFault,
 				})
 				require.Equal(t, []bankTransfer{
-					{to: auditor, module: moduletypes.ModuleName, amt: sdk.NewCoins(params.MinFeeL1)},
-					{to: auditor, module: moduletypes.ModuleName, amt: sdk.NewCoins(params.AttestationDeposit)},
-					{to: provider, module: moduletypes.ModuleName, amt: sdk.NewCoins(params.ProviderAuditDeposit)},
+					{
+						to:     auditor,
+						module: moduletypes.ModuleName,
+						amt:    sdk.NewCoins(params.MinFeeL1),
+					},
+					{
+						to:     auditor,
+						module: moduletypes.ModuleName,
+						amt:    sdk.NewCoins(params.AttestationDeposit),
+					},
+					{
+						to:     provider,
+						module: moduletypes.ModuleName,
+						amt:    sdk.NewCoins(params.ProviderAuditDeposit),
+					},
 				}, bank.moduleToAccount)
 				require.Equal(t, []bankTransfer{
-					{from: auditor, module: moduletypes.ModuleName, amt: sdk.NewCoins(params.AttestationDeposit)},
+					{
+						from:   auditor,
+						module: moduletypes.ModuleName,
+						amt:    sdk.NewCoins(params.AttestationDeposit),
+					},
 				}, bank.accountToModule)
 				settledEscrow, found := k.GetAuditEscrow(ctx, existing.AuditEscrowID)
 				require.True(t, found)
@@ -878,10 +898,18 @@ func TestRevokeAttestationDisposition(t *testing.T) {
 			wantDepositStatus: vtypes.DepositStatusReturnedToAuditor,
 			wantAccountTxs: []func(sdk.AccAddress, sdk.AccAddress, vtypes.AttestationRecord) bankTransfer{
 				func(_ sdk.AccAddress, auditor sdk.AccAddress, attestation vtypes.AttestationRecord) bankTransfer {
-					return bankTransfer{to: auditor, module: moduletypes.ModuleName, amt: sdk.NewCoins(attestation.Fee)}
+					return bankTransfer{
+						to:     auditor,
+						module: moduletypes.ModuleName,
+						amt:    sdk.NewCoins(attestation.Fee),
+					}
 				},
 				func(_ sdk.AccAddress, auditor sdk.AccAddress, attestation vtypes.AttestationRecord) bankTransfer {
-					return bankTransfer{to: auditor, module: moduletypes.ModuleName, amt: sdk.NewCoins(attestation.Deposit)}
+					return bankTransfer{
+						to:     auditor,
+						module: moduletypes.ModuleName,
+						amt:    sdk.NewCoins(attestation.Deposit),
+					}
 				},
 			},
 		},
@@ -893,12 +921,19 @@ func TestRevokeAttestationDisposition(t *testing.T) {
 			wantDepositStatus: vtypes.DepositStatusSlashed,
 			wantAccountTxs: []func(sdk.AccAddress, sdk.AccAddress, vtypes.AttestationRecord) bankTransfer{
 				func(provider sdk.AccAddress, _ sdk.AccAddress, attestation vtypes.AttestationRecord) bankTransfer {
-					return bankTransfer{to: provider, module: moduletypes.ModuleName, amt: sdk.NewCoins(attestation.Fee)}
+					return bankTransfer{
+						to:     provider,
+						module: moduletypes.ModuleName,
+						amt:    sdk.NewCoins(attestation.Fee),
+					}
 				},
 			},
 			wantCommunityPool: []func(vtypes.AttestationRecord) bankTransfer{
 				func(attestation vtypes.AttestationRecord) bankTransfer {
-					return bankTransfer{from: authtypes.NewModuleAddress(moduletypes.ModuleName), amt: sdk.NewCoins(attestation.Deposit)}
+					return bankTransfer{
+						from: authtypes.NewModuleAddress(moduletypes.ModuleName),
+						amt:  sdk.NewCoins(attestation.Deposit),
+					}
 				},
 			},
 		},
@@ -910,10 +945,18 @@ func TestRevokeAttestationDisposition(t *testing.T) {
 			wantDepositStatus: vtypes.DepositStatusReturnedToAuditor,
 			wantAccountTxs: []func(sdk.AccAddress, sdk.AccAddress, vtypes.AttestationRecord) bankTransfer{
 				func(provider sdk.AccAddress, _ sdk.AccAddress, attestation vtypes.AttestationRecord) bankTransfer {
-					return bankTransfer{to: provider, module: moduletypes.ModuleName, amt: sdk.NewCoins(attestation.Fee)}
+					return bankTransfer{
+						to:     provider,
+						module: moduletypes.ModuleName,
+						amt:    sdk.NewCoins(attestation.Fee),
+					}
 				},
 				func(_ sdk.AccAddress, auditor sdk.AccAddress, attestation vtypes.AttestationRecord) bankTransfer {
-					return bankTransfer{to: auditor, module: moduletypes.ModuleName, amt: sdk.NewCoins(attestation.Deposit)}
+					return bankTransfer{
+						to:     auditor,
+						module: moduletypes.ModuleName,
+						amt:    sdk.NewCoins(attestation.Deposit),
+					}
 				},
 			},
 		},
@@ -1104,9 +1147,21 @@ func TestRemoveAttestationDisposition(t *testing.T) {
 	require.Equal(t, vtypes.AuditEscrowSettlementReasonNoFault, settledEscrow.SettlementReason)
 	require.Equal(t, vtypes.FaultAttributionNoFault, settledEscrow.FaultAttribution)
 	require.Equal(t, []bankTransfer{
-		{to: auditor, module: moduletypes.ModuleName, amt: sdk.NewCoins(attestation.Fee)},
-		{to: auditor, module: moduletypes.ModuleName, amt: sdk.NewCoins(attestation.Deposit)},
-		{to: provider, module: moduletypes.ModuleName, amt: sdk.NewCoins(escrow.ProviderDeposit)},
+		{
+			to:     auditor,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(attestation.Fee),
+		},
+		{
+			to:     auditor,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(attestation.Deposit),
+		},
+		{
+			to:     provider,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(escrow.ProviderDeposit),
+		},
 	}, bank.moduleToAccount)
 	testutil.EnsureEvent(t, ctx.EventManager().Events().ToABCIEvents(), &vtypes.EventAuditEscrowSettled{
 		AuditEscrowID:    attestation.AuditEscrowID,
@@ -1207,10 +1262,18 @@ func TestRevokeProviderAttestationVoidsSingleAttestation(t *testing.T) {
 			wantDepositStatus: vtypes.DepositStatusReturnedToAuditor,
 			wantAccountTxs: []func(sdk.AccAddress, sdk.AccAddress, vtypes.AttestationRecord) bankTransfer{
 				func(_ sdk.AccAddress, auditor sdk.AccAddress, attestation vtypes.AttestationRecord) bankTransfer {
-					return bankTransfer{to: auditor, module: moduletypes.ModuleName, amt: sdk.NewCoins(attestation.Fee)}
+					return bankTransfer{
+						to:     auditor,
+						module: moduletypes.ModuleName,
+						amt:    sdk.NewCoins(attestation.Fee),
+					}
 				},
 				func(_ sdk.AccAddress, auditor sdk.AccAddress, attestation vtypes.AttestationRecord) bankTransfer {
-					return bankTransfer{to: auditor, module: moduletypes.ModuleName, amt: sdk.NewCoins(attestation.Deposit)}
+					return bankTransfer{
+						to:     auditor,
+						module: moduletypes.ModuleName,
+						amt:    sdk.NewCoins(attestation.Deposit),
+					}
 				},
 			},
 		},
@@ -1222,12 +1285,19 @@ func TestRevokeProviderAttestationVoidsSingleAttestation(t *testing.T) {
 			wantDepositStatus: vtypes.DepositStatusSlashed,
 			wantAccountTxs: []func(sdk.AccAddress, sdk.AccAddress, vtypes.AttestationRecord) bankTransfer{
 				func(provider sdk.AccAddress, _ sdk.AccAddress, attestation vtypes.AttestationRecord) bankTransfer {
-					return bankTransfer{to: provider, module: moduletypes.ModuleName, amt: sdk.NewCoins(attestation.Fee)}
+					return bankTransfer{
+						to:     provider,
+						module: moduletypes.ModuleName,
+						amt:    sdk.NewCoins(attestation.Fee),
+					}
 				},
 			},
 			wantCommunityPool: []func(vtypes.AttestationRecord) bankTransfer{
 				func(attestation vtypes.AttestationRecord) bankTransfer {
-					return bankTransfer{from: authtypes.NewModuleAddress(moduletypes.ModuleName), amt: sdk.NewCoins(attestation.Deposit)}
+					return bankTransfer{
+						from: authtypes.NewModuleAddress(moduletypes.ModuleName),
+						amt:  sdk.NewCoins(attestation.Deposit),
+					}
 				},
 			},
 		},
@@ -1367,14 +1437,36 @@ func TestRevokeAllProviderAttestationsVoidsActiveProviderAttestations(t *testing
 	require.Equal(t, vtypes.AttestationStatusValid, otherGot.Status)
 
 	require.ElementsMatch(t, []bankTransfer{
-		{to: auditorA, module: moduletypes.ModuleName, amt: sdk.NewCoins(attestationA.Fee)},
-		{to: auditorA, module: moduletypes.ModuleName, amt: sdk.NewCoins(attestationA.Deposit)},
-		{to: auditorB, module: moduletypes.ModuleName, amt: sdk.NewCoins(attestationB.Fee)},
-		{to: auditorB, module: moduletypes.ModuleName, amt: sdk.NewCoins(attestationB.Deposit)},
+		{
+			to:     auditorA,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(attestationA.Fee),
+		},
+		{
+			to:     auditorA,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(attestationA.Deposit),
+		},
+		{
+			to:     auditorB,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(attestationB.Fee),
+		},
+		{
+			to:     auditorB,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(attestationB.Deposit),
+		},
 	}, bank.moduleToAccount)
 	require.ElementsMatch(t, []bankTransfer{
-		{from: authtypes.NewModuleAddress(moduletypes.ModuleName), amt: sdk.NewCoins(params.ProviderAuditDeposit)},
-		{from: authtypes.NewModuleAddress(moduletypes.ModuleName), amt: sdk.NewCoins(params.ProviderAuditDeposit)},
+		{
+			from: authtypes.NewModuleAddress(moduletypes.ModuleName),
+			amt:  sdk.NewCoins(params.ProviderAuditDeposit),
+		},
+		{
+			from: authtypes.NewModuleAddress(moduletypes.ModuleName),
+			amt:  sdk.NewCoins(params.ProviderAuditDeposit),
+		},
 	}, bank.communityPool)
 }
 
@@ -1446,15 +1538,40 @@ func TestRevokeAuditorAttestationsVoidsWorkAndSlashesBond(t *testing.T) {
 	require.Equal(t, vtypes.BondStatusNotBonded, gotAuditor.BondStatus)
 
 	require.ElementsMatch(t, []bankTransfer{
-		{to: providerA, module: moduletypes.ModuleName, amt: sdk.NewCoins(attestationA.Fee)},
-		{to: providerA, module: moduletypes.ModuleName, amt: sdk.NewCoins(params.ProviderAuditDeposit)},
-		{to: providerB, module: moduletypes.ModuleName, amt: sdk.NewCoins(attestationB.Fee)},
-		{to: providerB, module: moduletypes.ModuleName, amt: sdk.NewCoins(params.ProviderAuditDeposit)},
+		{
+			to:     providerA,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(attestationA.Fee),
+		},
+		{
+			to:     providerA,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(params.ProviderAuditDeposit),
+		},
+		{
+			to:     providerB,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(attestationB.Fee),
+		},
+		{
+			to:     providerB,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(params.ProviderAuditDeposit),
+		},
 	}, bank.moduleToAccount)
 	require.ElementsMatch(t, []bankTransfer{
-		{from: authtypes.NewModuleAddress(moduletypes.ModuleName), amt: sdk.NewCoins(attestationA.Deposit)},
-		{from: authtypes.NewModuleAddress(moduletypes.ModuleName), amt: sdk.NewCoins(attestationB.Deposit)},
-		{from: authtypes.NewModuleAddress(moduletypes.ModuleName), amt: sdk.NewCoins(auditorRecord.BondAmount)},
+		{
+			from: authtypes.NewModuleAddress(moduletypes.ModuleName),
+			amt:  sdk.NewCoins(attestationA.Deposit),
+		},
+		{
+			from: authtypes.NewModuleAddress(moduletypes.ModuleName),
+			amt:  sdk.NewCoins(attestationB.Deposit),
+		},
+		{
+			from: authtypes.NewModuleAddress(moduletypes.ModuleName),
+			amt:  sdk.NewCoins(auditorRecord.BondAmount),
+		},
 	}, bank.communityPool)
 }
 
@@ -1507,8 +1624,16 @@ func TestCancelAuditEscrowSettlesUnconsumedEscrow(t *testing.T) {
 	})
 
 	require.Equal(t, []bankTransfer{
-		{to: provider, module: moduletypes.ModuleName, amt: sdk.NewCoins(params.MinFeeL1)},
-		{to: provider, module: moduletypes.ModuleName, amt: sdk.NewCoins(params.ProviderAuditDeposit)},
+		{
+			to:     provider,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(params.MinFeeL1),
+		},
+		{
+			to:     provider,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(params.ProviderAuditDeposit),
+		},
 	}, bank.moduleToAccount)
 }
 
@@ -1585,10 +1710,17 @@ func TestSettleAuditEscrowProviderFaultSlashesDeposit(t *testing.T) {
 	})
 
 	require.Equal(t, []bankTransfer{
-		{to: provider, module: moduletypes.ModuleName, amt: sdk.NewCoins(params.MinFeeL1)},
+		{
+			to:     provider,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(params.MinFeeL1),
+		},
 	}, bank.moduleToAccount)
 	require.Equal(t, []bankTransfer{
-		{from: authtypes.NewModuleAddress(moduletypes.ModuleName), amt: sdk.NewCoins(params.ProviderAuditDeposit)},
+		{
+			from: authtypes.NewModuleAddress(moduletypes.ModuleName),
+			amt:  sdk.NewCoins(params.ProviderAuditDeposit),
+		},
 	}, bank.communityPool)
 }
 
@@ -1719,9 +1851,21 @@ func TestWithdrawProviderBondVoidsUnsupportedAttestations(t *testing.T) {
 				require.Equal(t, vtypes.ProviderDepositStatusReturnedToProvider, escrow.ProviderDepositStatus)
 				require.Equal(t, vtypes.AuditEscrowSettlementReasonNoFault, escrow.SettlementReason)
 				require.Equal(t, []bankTransfer{
-					{to: auditor, module: moduletypes.ModuleName, amt: sdk.NewCoins(attestation.Fee)},
-					{to: auditor, module: moduletypes.ModuleName, amt: sdk.NewCoins(attestation.Deposit)},
-					{to: provider, module: moduletypes.ModuleName, amt: sdk.NewCoins(params.ProviderAuditDeposit)},
+					{
+						to:     auditor,
+						module: moduletypes.ModuleName,
+						amt:    sdk.NewCoins(attestation.Fee),
+					},
+					{
+						to:     auditor,
+						module: moduletypes.ModuleName,
+						amt:    sdk.NewCoins(attestation.Deposit),
+					},
+					{
+						to:     provider,
+						module: moduletypes.ModuleName,
+						amt:    sdk.NewCoins(params.ProviderAuditDeposit),
+					},
 				}, bank.moduleToAccount)
 			} else {
 				escrow, found := k.GetAuditEscrow(ctx, attestation.AuditEscrowID)
@@ -1748,7 +1892,11 @@ func TestProviderBondUnbondingCompletionMovesFunds(t *testing.T) {
 	require.True(t, found)
 	require.Empty(t, bond.UnbondingEntries)
 	require.Equal(t, []bankTransfer{
-		{to: provider, module: moduletypes.ModuleName, amt: sdk.NewCoins(amount)},
+		{
+			to:     provider,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(amount),
+		},
 	}, bank.moduleToAccount)
 }
 
@@ -1888,12 +2036,27 @@ func TestSlashProviderBondSlashesFundsAndVoidsAttestations(t *testing.T) {
 	require.Equal(t, vtypes.ProviderDepositStatusReturnedToProvider, escrow.ProviderDepositStatus)
 	require.Equal(t, vtypes.AuditEscrowSettlementReasonNoFault, escrow.SettlementReason)
 	require.Equal(t, []bankTransfer{
-		{to: auditor, module: moduletypes.ModuleName, amt: sdk.NewCoins(originalAttestation.Fee)},
-		{to: auditor, module: moduletypes.ModuleName, amt: sdk.NewCoins(originalAttestation.Deposit)},
-		{to: provider, module: moduletypes.ModuleName, amt: sdk.NewCoins(params.ProviderAuditDeposit)},
+		{
+			to:     auditor,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(originalAttestation.Fee),
+		},
+		{
+			to:     auditor,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(originalAttestation.Deposit),
+		},
+		{
+			to:     provider,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(params.ProviderAuditDeposit),
+		},
 	}, bank.moduleToAccount)
 	require.Equal(t, []bankTransfer{
-		{from: authtypes.NewModuleAddress(moduletypes.ModuleName), amt: sdk.NewCoins(sdk.NewInt64Coin(bondDenom, 100000000))},
+		{
+			from: authtypes.NewModuleAddress(moduletypes.ModuleName),
+			amt:  sdk.NewCoins(sdk.NewInt64Coin(bondDenom, 100000000)),
+		},
 	}, bank.communityPool)
 }
 
@@ -2031,12 +2194,20 @@ func TestOpenAndCancelAuditEscrowWithZeroProviderDeposit(t *testing.T) {
 	)
 	require.NoError(t, err)
 	require.Equal(t, []bankTransfer{
-		{from: provider, module: moduletypes.ModuleName, amt: sdk.NewCoins(params.MinFeeL1)},
+		{
+			from:   provider,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(params.MinFeeL1),
+		},
 	}, bank.accountToModule)
 
 	require.NoError(t, k.CancelAuditEscrow(ctx, provider, id))
 	require.Equal(t, []bankTransfer{
-		{to: provider, module: moduletypes.ModuleName, amt: sdk.NewCoins(params.MinFeeL1)},
+		{
+			to:     provider,
+			module: moduletypes.ModuleName,
+			amt:    sdk.NewCoins(params.MinFeeL1),
+		},
 	}, bank.moduleToAccount)
 
 	escrow, found := k.GetAuditEscrow(ctx, id)

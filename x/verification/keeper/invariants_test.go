@@ -32,9 +32,11 @@ func TestEscrowBalanceInvariant(t *testing.T) {
 		Add(providerBond.BondedAmount).
 		AmountOf(bondDenom)
 
-	bank := &recordingBank{balances: map[string]sdk.Coin{
-		bondDenom: sdk.NewCoin(bondDenom, expected),
-	}}
+	bank := &recordingBank{
+		balances: map[string]sdk.Coin{
+			bondDenom: sdk.NewCoin(bondDenom, expected),
+		},
+	}
 	ctx, k := setupStoreKeeperWithOptions(t, WithBankKeeper(bank), WithDistributionKeeper(bank))
 	require.NoError(t, k.SetAttestation(ctx, attestation))
 	require.NoError(t, k.SetAuditEscrow(ctx, escrow))
