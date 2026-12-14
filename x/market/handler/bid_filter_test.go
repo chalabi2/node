@@ -20,13 +20,22 @@ import (
 
 func TestBidFilterRequiresLegacyAndVerificationMatches(t *testing.T) {
 	provider := sdk.AccAddress("provider-address-000")
-	providerAttributes := attr.Attributes{{Key: "region", Value: "us-west"}}
+	providerAttributes := attr.Attributes{{
+		Key:   "region",
+		Value: "us-west",
+	}}
 	requirement := &vtypes.VerificationRequirement{MinTier: vtypes.TierIdentified}
-	order := mvbeta.Order{Spec: dbeta.GroupSpec{Requirements: attr.PlacementRequirements{
-		Attributes:   providerAttributes,
-		Verification: requirement,
-	}}}
-	msg := &mvbeta.MsgCreateBid{ID: mv1.BidID{Provider: provider.String()}}
+	order := mvbeta.Order{
+		Spec: dbeta.GroupSpec{
+			Requirements: attr.PlacementRequirements{
+				Attributes:   providerAttributes,
+				Verification: requirement,
+			},
+		},
+	}
+	msg := &mvbeta.MsgCreateBid{
+		ID: mv1.BidID{Provider: provider.String()},
+	}
 	providerRecord := ptypes.Provider{
 		Owner:      provider.String(),
 		Attributes: providerAttributes,
@@ -37,12 +46,17 @@ func TestBidFilterRequiresLegacyAndVerificationMatches(t *testing.T) {
 			active:   true,
 			bestTier: vtypes.TierIdentified,
 		}
-		server := msgServer{keepers: Keepers{
-			Audit:        bidFilterAuditKeeper{},
-			Verification: verification,
-		}}
+		server := msgServer{
+			keepers: Keepers{
+				Audit:        bidFilterAuditKeeper{},
+				Verification: verification,
+			},
+		}
 		mismatch := order
-		mismatch.Spec.Requirements.Attributes = attr.Attributes{{Key: "region", Value: "eu-west"}}
+		mismatch.Spec.Requirements.Attributes = attr.Attributes{{
+			Key:   "region",
+			Value: "eu-west",
+		}}
 
 		err := server.bidFilter(sdk.Context{}, msg, mismatch, provider, providerRecord)
 		require.ErrorIs(t, err, mv1.ErrAttributeMismatch)
@@ -51,10 +65,12 @@ func TestBidFilterRequiresLegacyAndVerificationMatches(t *testing.T) {
 
 	t.Run("verification mismatch rejects legacy match", func(t *testing.T) {
 		verification := &bidFilterVerificationKeeper{active: true}
-		server := msgServer{keepers: Keepers{
-			Audit:        bidFilterAuditKeeper{},
-			Verification: verification,
-		}}
+		server := msgServer{
+			keepers: Keepers{
+				Audit:        bidFilterAuditKeeper{},
+				Verification: verification,
+			},
+		}
 
 		err := server.bidFilter(sdk.Context{}, msg, order, provider, providerRecord)
 		require.ErrorIs(t, err, verificationtypes.ErrInsufficientVerificationTier)
@@ -66,10 +82,12 @@ func TestBidFilterRequiresLegacyAndVerificationMatches(t *testing.T) {
 			active:   true,
 			bestTier: vtypes.TierIdentified,
 		}
-		server := msgServer{keepers: Keepers{
-			Audit:        bidFilterAuditKeeper{},
-			Verification: verification,
-		}}
+		server := msgServer{
+			keepers: Keepers{
+				Audit:        bidFilterAuditKeeper{},
+				Verification: verification,
+			},
+		}
 
 		require.NoError(t, server.bidFilter(sdk.Context{}, msg, order, provider, providerRecord))
 	})
@@ -86,7 +104,9 @@ func TestVerificationBidFilterBypassesDisabledRequirements(t *testing.T) {
 	require.NoError(t, (msgServer{}).verificationBidFilter(sdk.Context{}, nil, requirement))
 
 	inactive := &bidFilterVerificationKeeper{}
-	server := msgServer{keepers: Keepers{Verification: inactive}}
+	server := msgServer{
+		keepers: Keepers{Verification: inactive},
+	}
 	require.NoError(t, server.verificationBidFilter(sdk.Context{}, nil, requirement))
 	require.Zero(t, inactive.factCalls)
 
@@ -236,7 +256,9 @@ func TestVerificationBidFilterAppliesRequirementsInOrder(t *testing.T) {
 
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			server := msgServer{keepers: Keepers{Verification: &test.keeper}}
+			server := msgServer{
+				keepers: Keepers{Verification: &test.keeper},
+			}
 			err := server.verificationBidFilter(sdk.Context{}, nil, &test.requirement)
 			if test.wantErr == nil {
 				require.NoError(t, err)
