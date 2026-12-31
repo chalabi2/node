@@ -21,7 +21,7 @@ import (
 	"syscall"
 	"time"
 
-	"pkg.akt.dev/node/v2/operator/reporter/internal/simnode"
+	"pkg.akt.dev/node/v3/operator/reporter/internal/simnode"
 )
 
 const usage = "usage: simnode list | simnode serve --scenario NAME " +

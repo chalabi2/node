@@ -20,8 +20,8 @@ import (
 	sinktypes "pkg.akt.dev/go/node/sink/v1"
 	"pkg.akt.dev/go/sdkutil"
 
-	"pkg.akt.dev/node/v2/operator/reporter/signer"
-	reportertx "pkg.akt.dev/node/v2/operator/reporter/tx"
+	"pkg.akt.dev/node/v3/operator/reporter/signer"
+	reportertx "pkg.akt.dev/node/v3/operator/reporter/tx"
 )
 
 const unorderedFee = 10

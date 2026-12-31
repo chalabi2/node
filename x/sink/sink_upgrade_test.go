@@ -30,12 +30,12 @@ import (
 	sinktypes "pkg.akt.dev/go/node/sink/v1"
 	"pkg.akt.dev/go/sdkutil"
 
-	sinkupgrade "pkg.akt.dev/node/v2/upgrades/software/v2.2.0"
-	utypes "pkg.akt.dev/node/v2/upgrades/types"
-	utilcli "pkg.akt.dev/node/v2/util/cli"
-	escrowkeeper "pkg.akt.dev/node/v2/x/escrow/keeper"
-	sinkhandler "pkg.akt.dev/node/v2/x/sink/handler"
-	sinkkeeper "pkg.akt.dev/node/v2/x/sink/keeper"
+	sinkupgrade "pkg.akt.dev/node/v3/upgrades/software/v2.2.0"
+	utypes "pkg.akt.dev/node/v3/upgrades/types"
+	utilcli "pkg.akt.dev/node/v3/util/cli"
+	escrowkeeper "pkg.akt.dev/node/v3/x/escrow/keeper"
+	sinkhandler "pkg.akt.dev/node/v3/x/sink/handler"
+	sinkkeeper "pkg.akt.dev/node/v3/x/sink/keeper"
 )
 
 const sinkUpgradeContract = "akash1zwv6feuzhy6a9wekh96cd57lsarmqlwxdypdsplw6zhfncqw6ftqucuysk"

@@ -15,7 +15,7 @@ import (
 	"github.com/decred/dcrd/dcrec/secp256k1/v4"
 	"github.com/stretchr/testify/require"
 
-	"pkg.akt.dev/node/v2/operator/reporter/signer"
+	"pkg.akt.dev/node/v3/operator/reporter/signer"
 )
 
 func TestRawFileAddressScalarAndFormatBoundaries(t *testing.T) {

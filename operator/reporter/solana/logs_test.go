@@ -8,7 +8,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	aktsolana "pkg.akt.dev/node/v2/operator/reporter/solana"
+	aktsolana "pkg.akt.dev/node/v3/operator/reporter/solana"
 )
 
 const (

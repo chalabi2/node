@@ -11,7 +11,7 @@ import (
 
 	sinkv1 "pkg.akt.dev/go/node/sink/v1"
 
-	"pkg.akt.dev/node/v2/operator/reporter/events"
+	"pkg.akt.dev/node/v3/operator/reporter/events"
 )
 
 const owner = "akash1reporterowner"

@@ -4,7 +4,7 @@ package main
 import (
 	"os"
 
-	"pkg.akt.dev/node/v2/cmd/akt-reporter/cmd"
+	"pkg.akt.dev/node/v3/cmd/akt-reporter/cmd"
 )
 
 func main() {

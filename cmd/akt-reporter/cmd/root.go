@@ -18,7 +18,7 @@ import (
 	// Registers the akash Bech32 prefixes.
 	_ "pkg.akt.dev/go/sdkutil"
 
-	"pkg.akt.dev/node/v2/operator/reporter/config"
+	"pkg.akt.dev/node/v3/operator/reporter/config"
 )
 
 const (

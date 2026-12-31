@@ -18,7 +18,7 @@ import (
 	types "pkg.akt.dev/go/node/sink/v1"
 	"pkg.akt.dev/go/sdkutil"
 
-	"pkg.akt.dev/node/v2/x/sink/keeper"
+	"pkg.akt.dev/node/v3/x/sink/keeper"
 )
 
 // Solana's additional boundary cases use the unchanged native codecs and SDK.

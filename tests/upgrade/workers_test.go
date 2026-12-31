@@ -45,9 +45,9 @@ import (
 	"pkg.akt.dev/go/sdkutil"
 	"pkg.akt.dev/go/sdl"
 
-	akash "pkg.akt.dev/node/v2/app"
-	uttypes "pkg.akt.dev/node/v2/tests/upgrade/types"
-	v240 "pkg.akt.dev/node/v2/upgrades/software/v2.4.0"
+	akash "pkg.akt.dev/node/v3/app"
+	uttypes "pkg.akt.dev/node/v3/tests/upgrade/types"
+	v240 "pkg.akt.dev/node/v3/upgrades/software/v2.4.0"
 )
 
 func init() {

@@ -9,8 +9,8 @@ import (
 	"github.com/gagliardetto/solana-go"
 	"github.com/stretchr/testify/require"
 
-	"pkg.akt.dev/node/v2/operator/reporter/sinkid"
-	aktsolana "pkg.akt.dev/node/v2/operator/reporter/solana"
+	"pkg.akt.dev/node/v3/operator/reporter/sinkid"
+	aktsolana "pkg.akt.dev/node/v3/operator/reporter/solana"
 )
 
 // pdaVectors are addresses the TS reporter derived (contracts/solana/reporter/goldens.ts): statusAddress in

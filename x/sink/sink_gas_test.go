@@ -17,8 +17,8 @@ import (
 	sinktypes "pkg.akt.dev/go/node/sink/v1"
 	"pkg.akt.dev/go/sdkutil"
 
-	"pkg.akt.dev/node/v2/operator/reporter/config"
-	reportertx "pkg.akt.dev/node/v2/operator/reporter/tx"
+	"pkg.akt.dev/node/v3/operator/reporter/config"
+	reportertx "pkg.akt.dev/node/v3/operator/reporter/tx"
 )
 
 // simGasLimit and simFee are the gas limit and fee the reporter simulates with under its defaults, gas = auto and gas

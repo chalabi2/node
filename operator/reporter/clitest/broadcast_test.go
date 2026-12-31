@@ -32,11 +32,11 @@ import (
 	sinkv1 "pkg.akt.dev/go/node/sink/v1"
 	"pkg.akt.dev/go/sdkutil"
 
-	"pkg.akt.dev/node/v2/operator/reporter/internal/simnode"
-	"pkg.akt.dev/node/v2/operator/reporter/policy"
-	"pkg.akt.dev/node/v2/operator/reporter/signer/kmspb"
-	"pkg.akt.dev/node/v2/operator/reporter/sinkid"
-	reportertx "pkg.akt.dev/node/v2/operator/reporter/tx"
+	"pkg.akt.dev/node/v3/operator/reporter/internal/simnode"
+	"pkg.akt.dev/node/v3/operator/reporter/policy"
+	"pkg.akt.dev/node/v3/operator/reporter/signer/kmspb"
+	"pkg.akt.dev/node/v3/operator/reporter/sinkid"
+	reportertx "pkg.akt.dev/node/v3/operator/reporter/tx"
 )
 
 const (

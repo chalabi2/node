@@ -15,10 +15,10 @@ import (
 
 	sinkv1 "pkg.akt.dev/go/node/sink/v1"
 
-	"pkg.akt.dev/node/v2/operator/reporter/internal/simnode"
-	"pkg.akt.dev/node/v2/operator/reporter/policy"
-	"pkg.akt.dev/node/v2/operator/reporter/scan"
-	"pkg.akt.dev/node/v2/operator/reporter/sinkid"
+	"pkg.akt.dev/node/v3/operator/reporter/internal/simnode"
+	"pkg.akt.dev/node/v3/operator/reporter/policy"
+	"pkg.akt.dev/node/v3/operator/reporter/scan"
+	"pkg.akt.dev/node/v3/operator/reporter/sinkid"
 )
 
 // These tests run refund-head progression (spec §6.6) through a real scanner over refund-queue, whose refunds R1, R2

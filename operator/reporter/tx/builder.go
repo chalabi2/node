@@ -12,7 +12,7 @@ import (
 	"github.com/cosmos/cosmos-sdk/types/tx/signing"
 	authsigning "github.com/cosmos/cosmos-sdk/x/auth/signing"
 
-	"pkg.akt.dev/node/v2/operator/reporter/signer"
+	"pkg.akt.dev/node/v3/operator/reporter/signer"
 )
 
 const (

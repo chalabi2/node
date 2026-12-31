@@ -18,14 +18,14 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"pkg.akt.dev/node/v2/operator/reporter/akash"
-	"pkg.akt.dev/node/v2/operator/reporter/events"
-	"pkg.akt.dev/node/v2/operator/reporter/internal/clock"
-	"pkg.akt.dev/node/v2/operator/reporter/metrics"
-	"pkg.akt.dev/node/v2/operator/reporter/policy"
-	"pkg.akt.dev/node/v2/operator/reporter/scan"
-	"pkg.akt.dev/node/v2/operator/reporter/signer"
-	"pkg.akt.dev/node/v2/operator/reporter/sinkid"
+	"pkg.akt.dev/node/v3/operator/reporter/akash"
+	"pkg.akt.dev/node/v3/operator/reporter/events"
+	"pkg.akt.dev/node/v3/operator/reporter/internal/clock"
+	"pkg.akt.dev/node/v3/operator/reporter/metrics"
+	"pkg.akt.dev/node/v3/operator/reporter/policy"
+	"pkg.akt.dev/node/v3/operator/reporter/scan"
+	"pkg.akt.dev/node/v3/operator/reporter/signer"
+	"pkg.akt.dev/node/v3/operator/reporter/sinkid"
 )
 
 const (

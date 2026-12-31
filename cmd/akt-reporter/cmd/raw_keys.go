@@ -12,7 +12,7 @@ import (
 	"github.com/decred/dcrd/dcrec/secp256k1/v4"
 	"github.com/spf13/cobra"
 
-	"pkg.akt.dev/node/v2/operator/reporter/signer"
+	"pkg.akt.dev/node/v3/operator/reporter/signer"
 )
 
 func newRawKeysCreateCmd() *cobra.Command {

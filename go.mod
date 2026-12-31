@@ -1,4 +1,4 @@
-module pkg.akt.dev/node/v2
+module pkg.akt.dev/node/v3
 
 go 1.26.2
 
@@ -61,8 +61,6 @@ require (
 	pkg.akt.dev/go/cli v0.4.2-0.20261231015540-14d02e6b5d4c
 	pkg.akt.dev/go/sdl v0.4.7-0.20261231015540-14d02e6b5d4c
 )
-
-retract v2.0.0
 
 replace (
 	// use cosmos fork of keyring

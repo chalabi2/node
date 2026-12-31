@@ -11,8 +11,8 @@ import (
 
 	vtypes "pkg.akt.dev/go/node/verification/v1"
 
-	"pkg.akt.dev/node/v2/x/verification/keeper"
-	moduletypes "pkg.akt.dev/node/v2/x/verification/types"
+	"pkg.akt.dev/node/v3/x/verification/keeper"
+	moduletypes "pkg.akt.dev/node/v3/x/verification/types"
 )
 
 // Any command that reaches the embedded keeper fails the test.

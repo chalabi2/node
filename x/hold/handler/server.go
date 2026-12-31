@@ -9,7 +9,7 @@ import (
 
 	types "pkg.akt.dev/go/node/hold/v1"
 
-	"pkg.akt.dev/node/v2/x/hold/keeper"
+	"pkg.akt.dev/node/v3/x/hold/keeper"
 )
 
 var _ types.MsgServer = msgServer{}
