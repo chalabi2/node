@@ -10,8 +10,9 @@
 |    cert    |       4 |
 | deployment |       7 |
 |   escrow   |       3 |
-|   market   |       8 |
-|  provider  |       3 |
+|   market   |      10 |
+|  provider  |       4 |
+| verification |     1 |
 |    take    |       3 |
 
 #### Upgrades
@@ -39,6 +40,15 @@ Goal of the upgrade here
 
 Add new upgrades after this line based on the template above
 -----
+
+##### v3.0.0
+
+###### Description
+
+Add the `verification` store and migrate provider and market state from v2.4.1.
+
+- Provider `3 -> 4` records registration at the upgrade block time for providers without an existing registration.
+- Market `9 -> 10` rebuilds lease closure counts from retained terminal leases. These records have no close time and are excluded from time-limited queries.
 
 ##### v2.4.1
 
