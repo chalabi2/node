@@ -57,6 +57,7 @@ import (
 	"pkg.akt.dev/node/v2/app/sim"
 	simtestutil "pkg.akt.dev/node/v2/testutil/sims"
 	dkeys "pkg.akt.dev/node/v2/x/deployment/keeper/keys"
+	verificationtypes "pkg.akt.dev/node/v2/x/verification/types"
 )
 
 // AppChainID hardcoded chainID for simulation
@@ -202,7 +203,10 @@ func TestAppImportExport(t *testing.T) {
 
 	ctxA := appA.NewContextLegacy(true, cmtproto.Header{Height: appA.LastBlockHeight()})
 	// A chain started from this export runs InitChain at its initial height.
-	ctxB := appB.NewContextLegacy(true, cmtproto.Header{Height: exported.Height, Time: appA.GetContextForCheckTx(nil).BlockTime()})
+	ctxB := appB.NewContextLegacy(true, cmtproto.Header{
+		Height: exported.Height,
+		Time:   appA.GetContextForCheckTx(nil).BlockTime(),
+	})
 
 	initReq := &abci.RequestInitChain{
 		AppStateBytes: exported.AppState,
@@ -375,6 +379,12 @@ func TestAppImportExport(t *testing.T) {
 		},
 		{
 			htypes.StoreKey,
+			appA,
+			appB,
+			[][]byte{},
+		},
+		{
+			verificationtypes.StoreKey,
 			appA,
 			appB,
 			[][]byte{},

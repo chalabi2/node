@@ -91,6 +91,8 @@ import (
 	okeeper "pkg.akt.dev/node/v2/x/oracle/keeper"
 	pkeeper "pkg.akt.dev/node/v2/x/provider/keeper"
 	sinkkeeper "pkg.akt.dev/node/v2/x/sink/keeper"
+	verificationkeeper "pkg.akt.dev/node/v2/x/verification/keeper"
+	verificationtypes "pkg.akt.dev/node/v2/x/verification/types"
 	awasm "pkg.akt.dev/node/v2/x/wasm"
 	wasmbindings "pkg.akt.dev/node/v2/x/wasm/bindings"
 	wkeeper "pkg.akt.dev/node/v2/x/wasm/keeper"
@@ -124,18 +126,19 @@ type AppKeepers struct {
 	}
 
 	Akash struct {
-		Audit      akeeper.Keeper
-		Bme        bmekeeper.Keeper
-		Cert       ckeeper.Keeper
-		Deployment dkeeper.IKeeper
-		Epochs     epochskeeper.Keeper
-		Escrow     ekeeper.Keeper
-		Market     mkeeper.IKeeper
-		Oracle     okeeper.Keeper
-		Provider   pkeeper.IKeeper
-		Sink       sinkkeeper.Keeper
-		Hold       holdkeeper.Keeper
-		Wasm       wkeeper.Keeper
+		Audit        akeeper.Keeper
+		Bme          bmekeeper.Keeper
+		Cert         ckeeper.Keeper
+		Deployment   dkeeper.IKeeper
+		Epochs       epochskeeper.Keeper
+		Escrow       ekeeper.Keeper
+		Market       mkeeper.IKeeper
+		Oracle       okeeper.Keeper
+		Provider     pkeeper.IKeeper
+		Sink         sinkkeeper.Keeper
+		Hold         holdkeeper.Keeper
+		Verification verificationkeeper.Keeper
+		Wasm         wkeeper.Keeper
 	}
 
 	Modules struct {
@@ -496,6 +499,19 @@ func (app *App) InitNormalKeepers(
 		authtypes.NewModuleAddress(govtypes.ModuleName).String(),
 	)
 
+	app.Keepers.Akash.Verification = verificationkeeper.NewKeeper(
+		cdc,
+		app.keys[verificationtypes.StoreKey],
+		verificationkeeper.Dependencies{
+			Authority:    authtypes.NewModuleAddress(govtypes.ModuleName).String(),
+			Account:      app.Keepers.Cosmos.Acct,
+			Bank:         app.Keepers.Cosmos.Bank,
+			Distribution: app.Keepers.Cosmos.Distr,
+			Provider:     app.Keepers.Akash.Provider,
+			Market:       app.Keepers.Akash.Market,
+		},
+	)
+
 	app.Keepers.Akash.Audit = akeeper.NewKeeper(
 		cdc,
 		app.keys[atypes.StoreKey],
@@ -672,6 +688,7 @@ func kvStoreKeys() []string {
 		dtypes.StoreKey,
 		mtypes.StoreKey,
 		ptypes.StoreKey,
+		verificationtypes.StoreKey,
 		atypes.StoreKey,
 		ctypes.StoreKey,
 		awasm.StoreKey,
