@@ -17,10 +17,10 @@ import (
 	bmetypes "pkg.akt.dev/go/node/bme/v1"
 	htypes "pkg.akt.dev/go/node/hold/v1"
 
-	"pkg.akt.dev/node/v2/app"
-	"pkg.akt.dev/node/v2/testutil/state"
-	upgrade "pkg.akt.dev/node/v2/upgrades/software/v2.4.0"
-	utypes "pkg.akt.dev/node/v2/upgrades/types"
+	"pkg.akt.dev/node/v3/app"
+	"pkg.akt.dev/node/v3/testutil/state"
+	upgrade "pkg.akt.dev/node/v3/upgrades/software/v2.4.0"
+	utypes "pkg.akt.dev/node/v3/upgrades/types"
 )
 
 // preUpgrade returns an app context in v2.3.0's hold state: empty params, and

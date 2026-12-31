@@ -14,8 +14,8 @@ import (
 	bmetypes "pkg.akt.dev/go/node/bme/v1"
 	"pkg.akt.dev/go/sdkutil"
 
-	apptypes "pkg.akt.dev/node/v2/app/types"
-	utypes "pkg.akt.dev/node/v2/upgrades/types"
+	apptypes "pkg.akt.dev/node/v3/app/types"
+	utypes "pkg.akt.dev/node/v3/upgrades/types"
 )
 
 const (

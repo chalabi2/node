@@ -18,10 +18,10 @@ import (
 	bmetypes "pkg.akt.dev/go/node/bme/v1"
 	"pkg.akt.dev/go/sdkutil"
 
-	"pkg.akt.dev/node/v2/app"
-	"pkg.akt.dev/node/v2/testutil/state"
-	upgrade "pkg.akt.dev/node/v2/upgrades/software/v2.4.1"
-	utypes "pkg.akt.dev/node/v2/upgrades/types"
+	"pkg.akt.dev/node/v3/app"
+	"pkg.akt.dev/node/v3/testutil/state"
+	upgrade "pkg.akt.dev/node/v3/upgrades/software/v2.4.1"
+	utypes "pkg.akt.dev/node/v3/upgrades/types"
 )
 
 const deposit int64 = 300_000_000_000

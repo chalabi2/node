@@ -21,10 +21,10 @@ import (
 	types "pkg.akt.dev/go/node/sink/v1"
 	"pkg.akt.dev/go/sdkutil"
 
-	mocks "pkg.akt.dev/node/v2/testutil/cosmos/mocks"
-	"pkg.akt.dev/node/v2/testutil/state"
-	"pkg.akt.dev/node/v2/x/sink/handler"
-	"pkg.akt.dev/node/v2/x/sink/keeper"
+	mocks "pkg.akt.dev/node/v3/testutil/cosmos/mocks"
+	"pkg.akt.dev/node/v3/testutil/state"
+	"pkg.akt.dev/node/v3/x/sink/handler"
+	"pkg.akt.dev/node/v3/x/sink/keeper"
 )
 
 type testSuite struct {

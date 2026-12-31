@@ -15,9 +15,9 @@ import (
 
 	types "pkg.akt.dev/go/node/hold/v1"
 
-	"pkg.akt.dev/node/v2/app"
-	"pkg.akt.dev/node/v2/testutil/state"
-	"pkg.akt.dev/node/v2/x/hold/handler"
+	"pkg.akt.dev/node/v3/app"
+	"pkg.akt.dev/node/v3/testutil/state"
+	"pkg.akt.dev/node/v3/x/hold/handler"
 )
 
 func newApp(t *testing.T) (*app.AkashApp, sdk.Context) {

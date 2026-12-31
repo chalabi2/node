@@ -33,10 +33,10 @@ import (
 	htypes "pkg.akt.dev/go/node/hold/v1"
 	"pkg.akt.dev/go/sdkutil"
 
-	"pkg.akt.dev/node/v2/app"
-	"pkg.akt.dev/node/v2/testutil/state"
-	"pkg.akt.dev/node/v2/x/hold"
-	holdkeeper "pkg.akt.dev/node/v2/x/hold/keeper"
+	"pkg.akt.dev/node/v3/app"
+	"pkg.akt.dev/node/v3/testutil/state"
+	"pkg.akt.dev/node/v3/x/hold"
+	holdkeeper "pkg.akt.dev/node/v3/x/hold/keeper"
 )
 
 // suite drives a full app through FinalizeBlock and Commit, so EndBlock

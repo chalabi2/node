@@ -27,9 +27,9 @@ import (
 	htypes "pkg.akt.dev/go/node/hold/v1"
 	"pkg.akt.dev/go/sdkutil"
 
-	"pkg.akt.dev/node/v2/app"
-	"pkg.akt.dev/node/v2/testutil/state"
-	holdkeeper "pkg.akt.dev/node/v2/x/hold/keeper"
+	"pkg.akt.dev/node/v3/app"
+	"pkg.akt.dev/node/v3/testutil/state"
+	holdkeeper "pkg.akt.dev/node/v3/x/hold/keeper"
 )
 
 // unbondingSuite drives the real staking module against the app's own hold,

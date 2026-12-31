@@ -11,8 +11,8 @@ import (
 
 	sinkv1 "pkg.akt.dev/go/node/sink/v1"
 
-	"pkg.akt.dev/node/v2/operator/reporter/policy"
-	"pkg.akt.dev/node/v2/operator/reporter/sinkid"
+	"pkg.akt.dev/node/v3/operator/reporter/policy"
+	"pkg.akt.dev/node/v3/operator/reporter/sinkid"
 )
 
 // scaleTiming multiplies every duration of the nonce scheme by factor for the rest of the test.

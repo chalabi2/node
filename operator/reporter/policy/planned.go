@@ -7,7 +7,7 @@ import (
 
 	sinkv1 "pkg.akt.dev/go/node/sink/v1"
 
-	"pkg.akt.dev/node/v2/operator/reporter/sinkid"
+	"pkg.akt.dev/node/v3/operator/reporter/sinkid"
 )
 
 // MsgKind identifies the kind of a sink message. The values are the kind bytes of the nonce slot hash.

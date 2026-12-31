@@ -8,7 +8,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"pkg.akt.dev/node/v2/operator/reporter/policy"
+	"pkg.akt.dev/node/v3/operator/reporter/policy"
 )
 
 // pruneRounds is the number of failing simulations after which the remaining messages are deferred.

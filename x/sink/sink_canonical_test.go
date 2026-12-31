@@ -17,7 +17,7 @@ import (
 
 	types "pkg.akt.dev/go/node/sink/v1"
 
-	sinkkeeper "pkg.akt.dev/node/v2/x/sink/keeper"
+	sinkkeeper "pkg.akt.dev/node/v3/x/sink/keeper"
 )
 
 func TestSinkCanonicalSettlementMembershipProofs(t *testing.T) {

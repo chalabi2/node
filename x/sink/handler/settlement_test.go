@@ -11,7 +11,7 @@ import (
 
 	types "pkg.akt.dev/go/node/sink/v1"
 
-	"pkg.akt.dev/node/v2/x/sink/keeper"
+	"pkg.akt.dev/node/v3/x/sink/keeper"
 )
 
 func TestSinkMintReportsCloseOnce(t *testing.T) {

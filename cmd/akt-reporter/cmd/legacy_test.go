@@ -15,8 +15,8 @@ import (
 	"github.com/spf13/cobra"
 	"github.com/stretchr/testify/require"
 
-	"pkg.akt.dev/node/v2/operator/reporter/config"
-	aktsolana "pkg.akt.dev/node/v2/operator/reporter/solana"
+	"pkg.akt.dev/node/v3/operator/reporter/config"
+	aktsolana "pkg.akt.dev/node/v3/operator/reporter/solana"
 )
 
 func legacyCLIFile(t *testing.T, endpoint string) string {

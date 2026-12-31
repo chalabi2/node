@@ -13,11 +13,11 @@ import (
 	mv1 "pkg.akt.dev/go/node/market/v1"
 	"pkg.akt.dev/go/testutil"
 
-	repair "pkg.akt.dev/node/v2/upgrades/software/v2.2.0"
+	repair "pkg.akt.dev/node/v3/upgrades/software/v2.2.0"
 
-	"pkg.akt.dev/node/v2/testutil/state"
-	"pkg.akt.dev/node/v2/x/escrow"
-	ekeeper "pkg.akt.dev/node/v2/x/escrow/keeper"
+	"pkg.akt.dev/node/v3/testutil/state"
+	"pkg.akt.dev/node/v3/x/escrow"
+	ekeeper "pkg.akt.dev/node/v3/x/escrow/keeper"
 )
 
 func dec(amount string) sdk.DecCoin {

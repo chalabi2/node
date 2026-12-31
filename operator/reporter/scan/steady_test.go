@@ -17,8 +17,8 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"pkg.akt.dev/node/v2/operator/reporter/events"
-	"pkg.akt.dev/node/v2/operator/reporter/policy"
+	"pkg.akt.dev/node/v3/operator/reporter/events"
+	"pkg.akt.dev/node/v3/operator/reporter/policy"
 )
 
 // The steady-100k benchmark of spec §11.4.

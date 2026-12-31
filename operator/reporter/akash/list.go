@@ -11,7 +11,7 @@ import (
 
 	sinkv1 "pkg.akt.dev/go/node/sink/v1"
 
-	"pkg.akt.dev/node/v2/operator/reporter/sinkid"
+	"pkg.akt.dev/node/v3/operator/reporter/sinkid"
 )
 
 // The listing texts, verbatim from contracts/solana/reporter/akash.ts and contracts/solana/local/open-transfers.ts.

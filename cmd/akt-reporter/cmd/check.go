@@ -5,7 +5,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"pkg.akt.dev/node/v2/operator/reporter/config"
+	"pkg.akt.dev/node/v3/operator/reporter/config"
 )
 
 const checkValid = "Configuration valid. No RPC request or transaction sent."

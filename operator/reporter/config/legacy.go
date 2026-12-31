@@ -16,7 +16,7 @@ import (
 	sdk "github.com/cosmos/cosmos-sdk/types"
 	"github.com/cosmos/cosmos-sdk/types/bech32"
 
-	"pkg.akt.dev/node/v2/operator/reporter/signer"
+	"pkg.akt.dev/node/v3/operator/reporter/signer"
 )
 
 const legacyConfigLimit = 1 << 20

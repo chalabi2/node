@@ -14,7 +14,7 @@ import (
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/stretchr/testify/require"
 
-	"pkg.akt.dev/node/v2/operator/reporter/metrics"
+	"pkg.akt.dev/node/v3/operator/reporter/metrics"
 )
 
 const labelResult = "result"
